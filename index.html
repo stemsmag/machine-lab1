@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+	<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-B01KG87VYS"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-B01KG87VYS');
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TETRAWAVE//STEMSMAG x2 + PULSE-9</title>
@@ -213,6 +222,8 @@
     box-shadow:0 2px 5px rgba(0,0,0,.5), inset 0 0 0 1px #3a3d46;
     touch-action:none;
   }
+  /* Caja Ctrl: perillas un poco más grandes que el resto de los módulos */
+  .mod-controllers .knob{width:clamp(24px,13cqw,38px); height:clamp(24px,13cqw,38px);}
   .knob-indicator{
     position:absolute; top:3px; left:50%; width:2px; height:38%;
     background:var(--accent); transform-origin:1px 100%; margin-left:-1px;
@@ -232,6 +243,8 @@
 
   /* Toggle switch */
   .sw-wrap{display:flex; flex-direction:column; align-items:center; gap:3px; position:relative;}
+  /* Caja Ctrl: un poco más de aire entre los switches (LEGATO / AUTO DAMP / LFO RETRIG) */
+  .ctrl-sw-col{gap:9px;}
   .sw{
     width:clamp(22px,8cqw,30px); height:clamp(12px,4.4cqw,16px); border-radius:10px; background:#191b21; border:1px solid #000;
     position:relative; cursor:pointer; box-shadow:inset 0 1px 3px rgba(0,0,0,.75);
@@ -301,6 +314,14 @@
     background:#191b21; color:var(--text); border:1px solid #000; border-radius:6px;
     font-size:clamp(7.5px,2cqw,10px); padding:4px 6px; cursor:pointer;
   }
+  /* selector de modo ACORDE del secuenciador: normal como cualquier
+     mini-select, salvo cuando está en CHORD-OFF, donde toma el mismo tinte
+     rojizo translúcido del botón PANIC para marcar que el modo acorde
+     está apagado */
+  select.chord-select.is-off{
+    background:#241414; color:var(--red); border:1px solid #3a1e1e;
+  }
+  select.chord-select.is-off:hover{background:#341a1a;}
 
   button.btn{
     background:#1c1f27; color:var(--text); border:1px solid #000; border-radius:6px;
@@ -329,6 +350,8 @@
   .seq-top .knob-label{max-width:none; white-space:nowrap; text-align:left;}
   .seq-top .knob-val{white-space:nowrap;}
   .seq-top .btn{flex:0 0 auto;}
+  /* CLEAR y LEGATO al 70% del tamaño estándar de .btn (base: font-size clamp(7.5px,2cqw,10px), padding 6px 10px) */
+  .seq-top .btn.btn-sm{font-size:clamp(5.25px,1.4cqw,7px); padding:4.2px 7px;}
   .seq-top .mini-select{flex:0 0 auto;}
   .seq-body{display:flex; gap:14px; align-items:flex-start; width:100%; flex-wrap:wrap;}
   .seq-grid-wrap{flex:1; min-width:0; width:100%;}
@@ -344,11 +367,13 @@
   }
   .seq-step.active{background:var(--accent-soft); border-color:var(--accent); color:var(--text);}
   .seq-step.accent{background:#20374a; border-color:var(--blue); color:var(--text);}
+  .seq-step.tie{background:#3a3420; border-color:var(--yellow); color:var(--yellow);}
   .seq-step.current{outline:2px solid var(--green); outline-offset:1px;}
   .seq-dots{display:grid; grid-template-columns:repeat(32,minmax(0,1fr)); gap:3px; margin-top:4px;}
   .seq-dots span{width:5px; height:5px; border-radius:50%; background:#2c2f38; justify-self:center;}
   .seq-dots span.active{background:var(--accent);}
   .seq-dots span.accent{background:var(--blue);}
+  .seq-dots span.tie{background:var(--yellow);}
   .seq-dots span.current{background:var(--green); box-shadow:0 0 5px var(--green-glow);}
   .seq-legend{display:flex; gap:14px; font-size:9px; color:var(--text-faint); align-items:center;}
   .seq-legend .dot{width:6px; height:6px; border-radius:50%; display:inline-block; margin-right:4px;}
@@ -546,7 +571,7 @@
   .mini-knob-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;}
   .mini-knob{width:20px;height:20px;border-radius:50%;position:relative;cursor:ns-resize;touch-action:none;
     background:radial-gradient(circle at 35% 30%,#34383f,#17181c 70%);border:1px solid var(--line);}
-  .mini-knob .indicator{position:absolute;left:50%;top:50%;width:2px;height:7px;background:var(--teal);transform-origin:50% 0%;border-radius:2px;}
+  .mini-knob .indicator{position:absolute;left:50%;top:3px;width:2px;height:7px;background:var(--teal);transform-origin:50% 100%;border-radius:2px;}
   .mini-knob-label{font-size:6.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;}
   .track-mutesolo{display:flex;gap:4px;}
   .ms-btn{width:22px;height:22px;border-radius:4px;background:var(--panel-raised);border:1px solid var(--line);color:var(--muted);
@@ -1132,6 +1157,7 @@ window.PageManager = {
   getPageCount(){ return pages.length; },
   getCurrentPage(){ return current; },
   isEnabled(i){ return !!(pages[i] && pages[i].enabled); },
+  insertAfterCurrent(){ insertAfter(current); },
   setPage
 };
 
@@ -1871,6 +1897,13 @@ function panic(){
    HOLD o se presione PANIC. */
 function keyDown(midi){
   seqCapture(midi);
+  if(!state.arp.on && holdOn && sustainedNotes.has(midi)){
+    /* la nota ya está sostenida por HOLD: volver a tocarla la apaga
+       (toggle off) en vez de dejarla sonando para siempre. */
+    sustainedNotes.delete(midi);
+    noteOff(midi);
+    return;
+  }
   sustainedNotes.delete(midi);
   if(state.arp.on){
     if(!arpState.heldNotes.includes(midi)){
@@ -1905,8 +1938,9 @@ function keyUp(midi){
     // con HOLD activo, la nota queda a propósito dentro del patrón hasta
     // que se apague HOLD o se presione PANIC.
   } else if(holdOn){
-    sustainedNotes.add(midi);
-    // la nota sigue sonando (HOLD activo); no se llama a noteOff hasta soltar HOLD
+    // solo se marca como sostenida si realmente sigue sonando -- si se
+    // apagó al toque (toggle off en keyDown) no hay que resucitarla acá
+    if(heldMidis().includes(midi)) sustainedNotes.add(midi);
   } else {
     noteOff(midi);
   }
@@ -2192,7 +2226,7 @@ function buildControllersSection(){
   const legatoSw=makeSwitch('LEGATO', state.legato, v=>state.legato=v);
   const autoDampSw=makeSwitch('AUTO DAMP', state.ampEnv.decayOn, v=>state.ampEnv.decayOn=v);
   const lfoRetrigSw=makeSwitch('LFO RETRIG', state.lfoRetrig, v=>{state.lfoRetrig=v; updateFilterLFO();});
-  const swCol=el('div','col'); swCol.appendChild(legatoSw); swCol.appendChild(autoDampSw); swCol.appendChild(lfoRetrigSw);
+  const swCol=el('div','col ctrl-sw-col'); swCol.appendChild(legatoSw); swCol.appendChild(autoDampSw); swCol.appendChild(lfoRetrigSw);
   const swBox=boxed(null, swCol);
 
   const topRow=el('div','row'); topRow.appendChild(tuningBox); topRow.appendChild(swBox);
@@ -2435,12 +2469,13 @@ buildArpBox();
 
 /* ======================= SEQUENCER (32 steps, sync PULSE-9) ======================= */
 const secSeq=document.getElementById('sec-seq-a');
-function blankSeqPage(){ return new Array(32).fill(null).map(()=>({note:60,rest:true,accent:false})); }
+function blankSeqPage(){ return new Array(32).fill(null).map(()=>({note:60,rest:true,accent:false,tie:false})); }
 const seqState={
   pagesData:[blankSeqPage()], // una entrada por página; PageManager las sincroniza
   steps:null, // referencia a pagesData[páginaActiva]
   playing:false, recording:false, current:0, swing:0, gate:0.6, division:'1/16',
-  timer:null, userStopped:false,
+  timer:null, userStopped:false, legato:false,
+  lastPlayingNotes:[], tieTimer:null, chordType:'CHORD-OFF', // notas sostenidas (TIE/CHORD) y tipo de acorde activo
 };
 seqState.steps = seqState.pagesData[0];
 let stepEls=[], dotEls=[];
@@ -2458,14 +2493,32 @@ function buildSeqSection(){
 
   const swingKnob=makeKnob({min:0,max:0.5,value:seqState.swing,step:0.01,label:'SWING',format:v=>Math.round(v*100)+'%', onChange:v=>seqState.swing=v});
   const rateSel=makeMiniSelect(null,[{label:'1/4',value:'1/4'},{label:'1/8',value:'1/8'},{label:'1/16',value:'1/16'},{label:'1/32',value:'1/32'}], seqState.division, v=>{seqState.division=v; if(seqState.playing) startClock(false);});
-  const clearBtn=el('button','btn','CLEAR');
-  clearBtn.addEventListener('click', ()=>{ seqState.steps.forEach(s=>{s.rest=true;s.accent=false;}); renderAllSteps(); });
+  const clearBtn=el('button','btn btn-sm','CLEAR');
+  clearBtn.addEventListener('click', ()=>{ seqState.steps.forEach(s=>{s.rest=true;s.accent=false;s.tie=false;}); renderAllSteps(); });
+  const legatoBtn=el('button','btn btn-sm','LEGATO');
+  legatoBtn.title='LEGATO: cada nota suena hasta justo antes de la siguiente nota del patrón (los steps vacíos ya no la cortan). Con esto activado el GATE y el TIE por step no tienen efecto.';
+  legatoBtn.addEventListener('click', ()=>{
+    seqState.legato=!seqState.legato;
+    legatoBtn.classList.toggle('active', seqState.legato);
+    /* al cambiar de modo, cancela cualquier apagado pendiente para no
+       dejar una nota colgada a mitad de transición */
+    clearTimeout(seqState.tieTimer);
+    if(seqState.lastPlayingNotes.length){ seqNotesOff(seqState.lastPlayingNotes); seqState.lastPlayingNotes=[]; }
+  });
   const presetOpts=[{label:'Presets',value:''}].concat(Object.keys(SEQ_PRESETS).map(n=>({label:n,value:n})));
   const presetSel=makeMiniSelect(null, presetOpts, '', v=>{ if(v && SEQ_PRESETS[v]) applySeqPreset(v); });
   presetSel.querySelector('select').classList.add('seq-preset-select');
+  const chordOpts=Object.keys(CHORD_TYPES).map(n=>({label:n,value:n}));
+  const chordSel=makeMiniSelect(null, chordOpts, seqState.chordType, v=>{
+    seqState.chordType=v;
+    chordSel.querySelector('select').classList.toggle('is-off', v==='CHORD-OFF');
+  });
+  chordSel.querySelector('select').classList.add('chord-select');
+  chordSel.querySelector('select').classList.toggle('is-off', seqState.chordType==='CHORD-OFF');
+  chordSel.title='Modo acorde: cada nota activa del patrón dispara un acorde completo en vez de la nota sola. El offset se calcula sobre la nota del step.';
 
   top.appendChild(transport); top.appendChild(swingKnob);
-  top.appendChild(clearBtn); top.appendChild(presetSel); top.appendChild(rateSel);
+  top.appendChild(clearBtn); top.appendChild(legatoBtn); top.appendChild(presetSel); top.appendChild(chordSel); top.appendChild(rateSel);
   secSeq.appendChild(top);
 
   const body=el('div','seq-body');
@@ -2476,13 +2529,22 @@ function buildSeqSection(){
   const stepsWrap=el('div','seq-steps'); stepEls=[];
   for(let i=0;i<32;i++){
     const d=el('div','seq-step');
-    d.title='Click: activar / acentuar / apagar · rueda del mouse sobre el step: cambiar la nota (semitono) · con una tecla del teclado sostenida, click para asignar esa nota al step';
-    d.addEventListener('click', ()=>{
+    d.title='Click: activar / acentuar / apagar · Shift+click sobre un step activo: ligar (TIE) con la nota anterior, sin retriggear · rueda del mouse sobre el step: cambiar la nota (semitono) · con una tecla del teclado sostenida, click para asignar esa nota al step';
+    d.addEventListener('click', (e)=>{
       const s=seqState.steps[i];
+      if(e.shiftKey){
+        /* SHIFT+click: liga (TIE) este step con la nota que viene sonando;
+           no dispara una nota nueva, solo extiende la anterior. No aplica
+           a un step vacío. */
+        if(s.rest) return;
+        s.tie=!s.tie;
+        renderStep(i);
+        return;
+      }
       if(!s.rest && !s.accent){ s.accent=true; }
-      else if(!s.rest && s.accent){ s.rest=true; s.accent=false; }
-      else if(heldMidis().length){ s.note=heldMidis()[heldMidis().length-1]; s.rest=false; s.accent=false; }
-      else { s.rest=false; s.accent=false; s.note = s.note||60; }
+      else if(!s.rest && s.accent){ s.rest=true; s.accent=false; s.tie=false; }
+      else if(heldMidis().length){ s.note=heldMidis()[heldMidis().length-1]; s.rest=false; s.accent=false; s.tie=false; }
+      else { s.rest=false; s.accent=false; s.tie=false; s.note = s.note||60; }
       renderStep(i);
     });
     d.addEventListener('wheel', (e)=>{
@@ -2499,7 +2561,7 @@ function buildSeqSection(){
   for(let i=0;i<32;i++){ const dot=el('span'); dotsWrap.appendChild(dot); dotEls.push(dot); }
   gridWrap.appendChild(dotsWrap);
   const legend=el('div','seq-legend');
-  legend.innerHTML='<span><span class="dot" style="background:var(--accent)"></span>ACTIVE</span><span><span class="dot" style="background:var(--blue)"></span>ACCENT</span><span><span class="dot" style="background:var(--green)"></span>PLAYING</span>';
+  legend.innerHTML='<span><span class="dot" style="background:var(--accent)"></span>ACTIVE</span><span><span class="dot" style="background:var(--blue)"></span>ACCENT</span><span><span class="dot" style="background:var(--yellow)"></span>TIE (shift+click)</span><span><span class="dot" style="background:var(--green)"></span>PLAYING</span>';
   gridWrap.appendChild(legend);
   body.appendChild(gridWrap);
 
@@ -2507,11 +2569,13 @@ function buildSeqSection(){
 }
 function renderStep(i){
   const s=seqState.steps[i]; const d=stepEls[i]; const dot=dotEls[i];
-  d.classList.toggle('active', !s.rest && !s.accent);
-  d.classList.toggle('accent', !s.rest && s.accent);
-  d.textContent = s.rest ? '' : noteName(s.note);
-  dot.classList.toggle('active', !s.rest && !s.accent);
-  dot.classList.toggle('accent', !s.rest && s.accent);
+  d.classList.toggle('active', !s.rest && !s.accent && !s.tie);
+  d.classList.toggle('accent', !s.rest && s.accent && !s.tie);
+  d.classList.toggle('tie', !s.rest && !!s.tie);
+  d.textContent = s.rest ? '' : (s.tie ? '‿' : noteName(s.note));
+  dot.classList.toggle('active', !s.rest && !s.accent && !s.tie);
+  dot.classList.toggle('accent', !s.rest && s.accent && !s.tie);
+  dot.classList.toggle('tie', !s.rest && !!s.tie);
 }
 function renderAllSteps(){ for(let i=0;i<32;i++) renderStep(i); }
 function noteName(midi){ const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']; return names[midi%12]+(Math.floor(midi/12)-1); }
@@ -2535,6 +2599,20 @@ const SEQ_PRESETS = {
   'Offbeat Stabs': buildSeqPatternFromMotif([null,{off:0,accent:true},null,{off:3},null,{off:0,accent:true},null,{off:7}]),
   'Pentatónica': buildSeqPatternFromMotif([{off:0},{off:3},{off:5},{off:7},{off:10},{off:7},{off:5,accent:true},{off:3}]),
   'Trance Gate': buildSeqPatternFromMotif([{off:0,accent:true},{off:0},{off:12},{off:0},{off:7,accent:true},{off:0},{off:12},{off:0}]),
+  'Arp Up-Down': buildSeqPatternFromMotif([{off:0,accent:true},{off:4},{off:7},{off:12},{off:7},{off:4},{off:0},null]),
+  'Minor Arp': buildSeqPatternFromMotif([{off:0,accent:true},{off:3},{off:7},{off:12},{off:7},{off:3},null,null]),
+  'Sus Bounce': buildSeqPatternFromMotif([{off:0,accent:true},{off:5},{off:7},null,{off:0},{off:5},{off:7},null]),
+  'Fifths Drive': buildSeqPatternFromMotif([{off:0,accent:true},{off:7},{off:0},{off:7},{off:0,accent:true},{off:7},{off:0},{off:7}]),
+  'Chromatic Run': buildSeqPatternFromMotif([{off:0,accent:true},{off:1},{off:2},{off:3},{off:4},{off:3},{off:2},{off:1}]),
+  'House Pluck': buildSeqPatternFromMotif([{off:0,accent:true},null,{off:0},null,{off:3},null,{off:0},null]),
+  'Techno Stab': buildSeqPatternFromMotif([{off:0,accent:true},null,null,{off:0},null,null,{off:0,accent:true},null]),
+  'Syncopated 3s': buildSeqPatternFromMotif([{off:0,accent:true},null,{off:3},null,{off:7},null,{off:3},null]),
+  'Call & Response': buildSeqPatternFromMotif([{off:0,accent:true},{off:4},null,null,{off:7},{off:4},null,null]),
+  'Climb': buildSeqPatternFromMotif([{off:0},{off:2},{off:4},{off:5},{off:7},{off:9},{off:11},{off:12,accent:true}]),
+  'Cascade Down': buildSeqPatternFromMotif([{off:12,accent:true},{off:9},{off:7},{off:5},{off:4},{off:2},{off:0},null]),
+  'Blues Walk': buildSeqPatternFromMotif([{off:0,accent:true},{off:3},{off:5},{off:6},{off:7},{off:5},{off:3},{off:0}]),
+  'Gate Stutter': buildSeqPatternFromMotif([{off:0,accent:true},{off:0},null,{off:0},{off:0,accent:true},{off:0},null,{off:0}]),
+  'Wide Interval': buildSeqPatternFromMotif([{off:0,accent:true},{off:12},{off:3},{off:12},{off:7,accent:true},{off:12},{off:3},{off:12}]),
 };
 function applySeqPreset(name){
   const pattern = SEQ_PRESETS[name];
@@ -2542,6 +2620,38 @@ function applySeqPreset(name){
   seqState.steps.forEach((s,i)=>{ s.note=pattern[i].note; s.rest=pattern[i].rest; s.accent=pattern[i].accent; });
   renderAllSteps();
 }
+/* ======================= MODO ACORDE =======================
+   Cuando chordType no es 'Off', cada nota activa del patrón dispara un
+   acorde completo (root + offsets en semitonos) en vez de la nota sola.
+   El motor ya es parafónico (varias voces a la vez), así que basta con
+   disparar/soltar todas las notas del acorde juntas. */
+const CHORD_TYPES = {
+  'CHORD-OFF': null,
+  'Octava': [0,12],
+  'Quinta': [0,7],
+  'Mayor': [0,4,7],
+  'Menor': [0,3,7],
+  'Sus2': [0,2,7],
+  'Sus4': [0,5,7],
+  'Disminuida': [0,3,6],
+  'Aumentada': [0,4,8],
+  'Mayor 6': [0,4,7,9],
+  'Menor 6': [0,3,7,9],
+  'Dominante 7': [0,4,7,10],
+  'Mayor 7': [0,4,7,11],
+  'Menor 7': [0,3,7,10],
+  'Semidism. 7 (m7b5)': [0,3,6,10],
+  'Disminuida 7': [0,3,6,9],
+  'Add9': [0,4,7,14],
+  'Menor Add9': [0,3,7,14],
+};
+function chordNotesFor(root){
+  const offs = CHORD_TYPES[seqState.chordType];
+  if(!offs) return [root];
+  return offs.map(o=>Math.max(0, Math.min(127, root+o)));
+}
+function seqNotesOn(notes, accent){ notes.forEach(n=>noteOn(n, accent)); }
+function seqNotesOff(notes){ notes.forEach(n=>noteOff(n)); }
 
 /* tempo tomado en vivo de PULSE-9 — este secuenciador ya no tiene perilla
    de tempo propia: usa siempre el BPM que dicta PULSE-9 (120 de respaldo
@@ -2558,9 +2668,37 @@ function stepAction(idx, stepMs){
   stepEls.forEach((e,i)=>e.classList.toggle('current', i===idx));
   dotEls.forEach((e,i)=>e.classList.toggle('current', i===idx));
   const s=seqState.steps[idx];
+  if(seqState.legato){
+    /* LEGATO: sin temporizador de apagado fijo. Un step vacío no corta
+       nada -- deja sonando lo que venía. Un step con nota corta recién
+       ahora la nota (o acorde) anterior (sin hueco) y dispara la nueva.
+       TIE no hace falta acá: ya se comporta igual que un TIE constante. */
+    if(!s.rest){
+      if(seqState.lastPlayingNotes.length) seqNotesOff(seqState.lastPlayingNotes);
+      const notes=chordNotesFor(s.note);
+      seqNotesOn(notes, s.accent);
+      seqState.lastPlayingNotes=notes;
+    }
+    return;
+  }
+  if(s.tie){
+    /* TIE: no dispara nota nueva. Si hay una nota o acorde sonando (del
+       step anterior o de otro TIE previo en la cadena), cancela su apagado
+       programado y lo reprograma más adelante -- así queda sostenido a
+       través de este step, sin retriggear el ataque de la envolvente. */
+    if(seqState.lastPlayingNotes.length){
+      clearTimeout(seqState.tieTimer);
+      const notes=seqState.lastPlayingNotes;
+      seqState.tieTimer=setTimeout(()=>{ seqNotesOff(notes); if(seqState.lastPlayingNotes===notes) seqState.lastPlayingNotes=[]; }, Math.max(30, stepMs*seqState.gate));
+    }
+    return;
+  }
   if(!s.rest){
-    noteOn(s.note, s.accent);
-    setTimeout(()=>noteOff(s.note), Math.max(30, stepMs*seqState.gate));
+    clearTimeout(seqState.tieTimer);
+    const notes=chordNotesFor(s.note);
+    seqNotesOn(notes, s.accent);
+    seqState.lastPlayingNotes=notes;
+    seqState.tieTimer=setTimeout(()=>{ seqNotesOff(notes); if(seqState.lastPlayingNotes===notes) seqState.lastPlayingNotes=[]; }, Math.max(30, stepMs*seqState.gate));
   }
 }
 /* ---- reloj del secuenciador: antes era un setInterval(stepTick, ms) que
@@ -2588,6 +2726,8 @@ function seqClockTick(now, aheadTime){
 window.SharedClock.subscribe(seqClockTick);
 function startClock(resetPos){
   getCtx();
+  clearTimeout(seqState.tieTimer);
+  if(seqState.lastPlayingNotes.length){ seqNotesOff(seqState.lastPlayingNotes); seqState.lastPlayingNotes=[]; }
   if(resetPos) seqState.current=0;
   const c=window.SharedClock.getCtx();
   /* si PULSE-9 ya esta sonando, se alinea exactamente con su proximo
@@ -2599,6 +2739,8 @@ function startClock(resetPos){
 function stopClock(){
   stepEls.forEach(e=>e.classList.remove('current'));
   dotEls.forEach(e=>e.classList.remove('current'));
+  clearTimeout(seqState.tieTimer);
+  if(seqState.lastPlayingNotes.length){ seqNotesOff(seqState.lastPlayingNotes); seqState.lastPlayingNotes=[]; }
 }
 let recStepPtr=0;
 function seqCapture(midi){
@@ -2630,7 +2772,7 @@ if(window.PageManager){
         if(!Array.isArray(page)) return blankSeqPage();
         return Array.from({length:32}, (_,i)=>{
           const s = page[i];
-          return s ? {note:(+s.note||60), rest:!!s.rest, accent:!!s.accent} : {note:60, rest:true, accent:false};
+          return s ? {note:(+s.note||60), rest:!!s.rest, accent:!!s.accent, tie:!!s.tie} : {note:60, rest:true, accent:false, tie:false};
         });
       });
     }
@@ -2842,6 +2984,19 @@ function buildKeyboard(){
     keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(wk);
     attachKey(wk, midi);
   }
+  /* FIX teclas negras desalineadas: .white-key vive dentro de un contenedor
+     flex (.keys) y, aunque su CSS dice width:26px, un flex-item puede
+     encogerse (flex-shrink:1 por defecto) para que el conjunto llene
+     exactamente el ancho del panel. Eso hace que el ancho REAL renderizado
+     de cada tecla blanca sea a veces un poco menor a whiteWidth (26px),
+     y ese desfase se acumula tecla tras tecla. Antes calculábamos la
+     posición de las negras asumiendo 26px fijos -> con teclados anchos
+     (más teclas) el error se notaba cada vez más. Ahora medimos el ancho
+     real ya renderizado de la primera tecla blanca y lo usamos para
+     ubicar negras y etiquetas de octava, así siempre calzan sin importar
+     cuánto se haya encogido el flex-item. */
+  const firstWhite = keysDiv.querySelector('.white-key');
+  const realWhiteWidth = firstWhite ? firstWhite.getBoundingClientRect().width : whiteWidth;
   const blackSemis=[1,3,6,8,10]; const posInOctave=[0,1,3,4,5];
   const totalOctaves=Math.ceil(totalWhiteKeys/7);
   for(let o=0;o<totalOctaves;o++){
@@ -2850,14 +3005,14 @@ function buildKeyboard(){
       if(whiteIndex+1>=totalWhiteKeys) return; // no hay tecla blanca a la derecha: esta negra no entra
       const midi=START_NOTE+o*12+semi;
       const bk=el('div','black-key');
-      bk.style.left=((whiteIndex+1)*whiteWidth-blackWidth/2)+'px';
+      bk.style.left=((whiteIndex+1)*realWhiteWidth-blackWidth/2)+'px';
       keysDiv.appendChild(bk);
       keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(bk);
       attachKey(bk, midi);
     });
     if(o*7<totalWhiteKeys){
       const lbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+o));
-      lbl.style.left=(o*7*whiteWidth+whiteWidth/2)+'px';
+      lbl.style.left=(o*7*realWhiteWidth+realWhiteWidth/2)+'px';
       octLabelsDiv.appendChild(lbl);
     }
   }
@@ -2928,8 +3083,12 @@ holdBtn.addEventListener('click', ()=>{
 const linkBtn=document.getElementById('linkBtn-a');
 linkBtn.addEventListener('click', ()=>{ window.__tetraDual.linked=!window.__tetraDual.linked; syncLinkButtons(); });
 syncLinkButtons();
+/* antes esto escuchaba en TODO app-a (el instrumento completo), asi que
+   pasar el mouse por cualquier modulo -osc, filter, fx, etc- ya activaba
+   este TETRA. Ahora queda acotado solo al modulo del teclado. */
 const appContainerEl=document.getElementById('app-a');
-if(appContainerEl) appContainerEl.addEventListener('pointerenter', ()=>{ window.__tetraDual.active='A'; });
+const keysModuleEl_a=appContainerEl ? appContainerEl.querySelector('.mod-keys') : null;
+if(keysModuleEl_a) keysModuleEl_a.addEventListener('pointerenter', ()=>{ window.__tetraDual.active='A'; });
 
 const KEY_OFFSETS={
   'z':12,'s':13,'x':14,'d':15,'c':16,'v':17,'g':18,'b':19,'h':20,'n':21,'j':22,'m':23,',':24,
@@ -4464,6 +4623,13 @@ function panic(){
    HOLD o se presione PANIC. */
 function keyDown(midi){
   seqCapture(midi);
+  if(!state.arp.on && holdOn && sustainedNotes.has(midi)){
+    /* la nota ya está sostenida por HOLD: volver a tocarla la apaga
+       (toggle off) en vez de dejarla sonando para siempre. */
+    sustainedNotes.delete(midi);
+    noteOff(midi);
+    return;
+  }
   sustainedNotes.delete(midi);
   if(state.arp.on){
     if(!arpState.heldNotes.includes(midi)){
@@ -4498,8 +4664,9 @@ function keyUp(midi){
     // con HOLD activo, la nota queda a propósito dentro del patrón hasta
     // que se apague HOLD o se presione PANIC.
   } else if(holdOn){
-    sustainedNotes.add(midi);
-    // la nota sigue sonando (HOLD activo); no se llama a noteOff hasta soltar HOLD
+    // solo se marca como sostenida si realmente sigue sonando -- si se
+    // apagó al toque (toggle off en keyDown) no hay que resucitarla acá
+    if(heldMidis().includes(midi)) sustainedNotes.add(midi);
   } else {
     noteOff(midi);
   }
@@ -4785,7 +4952,7 @@ function buildControllersSection(){
   const legatoSw=makeSwitch('LEGATO', state.legato, v=>state.legato=v);
   const autoDampSw=makeSwitch('AUTO DAMP', state.ampEnv.decayOn, v=>state.ampEnv.decayOn=v);
   const lfoRetrigSw=makeSwitch('LFO RETRIG', state.lfoRetrig, v=>{state.lfoRetrig=v; updateFilterLFO();});
-  const swCol=el('div','col'); swCol.appendChild(legatoSw); swCol.appendChild(autoDampSw); swCol.appendChild(lfoRetrigSw);
+  const swCol=el('div','col ctrl-sw-col'); swCol.appendChild(legatoSw); swCol.appendChild(autoDampSw); swCol.appendChild(lfoRetrigSw);
   const swBox=boxed(null, swCol);
 
   const topRow=el('div','row'); topRow.appendChild(tuningBox); topRow.appendChild(swBox);
@@ -5028,12 +5195,13 @@ buildArpBox();
 
 /* ======================= SEQUENCER (32 steps, sync PULSE-9) ======================= */
 const secSeq=document.getElementById('sec-seq-b');
-function blankSeqPage(){ return new Array(32).fill(null).map(()=>({note:60,rest:true,accent:false})); }
+function blankSeqPage(){ return new Array(32).fill(null).map(()=>({note:60,rest:true,accent:false,tie:false})); }
 const seqState={
   pagesData:[blankSeqPage()], // una entrada por página; PageManager las sincroniza
   steps:null, // referencia a pagesData[páginaActiva]
   playing:false, recording:false, current:0, swing:0, gate:0.6, division:'1/16',
-  timer:null, userStopped:false,
+  timer:null, userStopped:false, legato:false,
+  lastPlayingNotes:[], tieTimer:null, chordType:'CHORD-OFF', // notas sostenidas (TIE/CHORD) y tipo de acorde activo
 };
 seqState.steps = seqState.pagesData[0];
 let stepEls=[], dotEls=[];
@@ -5051,14 +5219,32 @@ function buildSeqSection(){
 
   const swingKnob=makeKnob({min:0,max:0.5,value:seqState.swing,step:0.01,label:'SWING',format:v=>Math.round(v*100)+'%', onChange:v=>seqState.swing=v});
   const rateSel=makeMiniSelect(null,[{label:'1/4',value:'1/4'},{label:'1/8',value:'1/8'},{label:'1/16',value:'1/16'},{label:'1/32',value:'1/32'}], seqState.division, v=>{seqState.division=v; if(seqState.playing) startClock(false);});
-  const clearBtn=el('button','btn','CLEAR');
-  clearBtn.addEventListener('click', ()=>{ seqState.steps.forEach(s=>{s.rest=true;s.accent=false;}); renderAllSteps(); });
+  const clearBtn=el('button','btn btn-sm','CLEAR');
+  clearBtn.addEventListener('click', ()=>{ seqState.steps.forEach(s=>{s.rest=true;s.accent=false;s.tie=false;}); renderAllSteps(); });
+  const legatoBtn=el('button','btn btn-sm','LEGATO');
+  legatoBtn.title='LEGATO: cada nota suena hasta justo antes de la siguiente nota del patrón (los steps vacíos ya no la cortan). Con esto activado el GATE y el TIE por step no tienen efecto.';
+  legatoBtn.addEventListener('click', ()=>{
+    seqState.legato=!seqState.legato;
+    legatoBtn.classList.toggle('active', seqState.legato);
+    /* al cambiar de modo, cancela cualquier apagado pendiente para no
+       dejar una nota colgada a mitad de transición */
+    clearTimeout(seqState.tieTimer);
+    if(seqState.lastPlayingNotes.length){ seqNotesOff(seqState.lastPlayingNotes); seqState.lastPlayingNotes=[]; }
+  });
   const presetOpts=[{label:'Presets',value:''}].concat(Object.keys(SEQ_PRESETS).map(n=>({label:n,value:n})));
   const presetSel=makeMiniSelect(null, presetOpts, '', v=>{ if(v && SEQ_PRESETS[v]) applySeqPreset(v); });
   presetSel.querySelector('select').classList.add('seq-preset-select');
+  const chordOpts=Object.keys(CHORD_TYPES).map(n=>({label:n,value:n}));
+  const chordSel=makeMiniSelect(null, chordOpts, seqState.chordType, v=>{
+    seqState.chordType=v;
+    chordSel.querySelector('select').classList.toggle('is-off', v==='CHORD-OFF');
+  });
+  chordSel.querySelector('select').classList.add('chord-select');
+  chordSel.querySelector('select').classList.toggle('is-off', seqState.chordType==='CHORD-OFF');
+  chordSel.title='Modo acorde: cada nota activa del patrón dispara un acorde completo en vez de la nota sola. El offset se calcula sobre la nota del step.';
 
   top.appendChild(transport); top.appendChild(swingKnob);
-  top.appendChild(clearBtn); top.appendChild(presetSel); top.appendChild(rateSel);
+  top.appendChild(clearBtn); top.appendChild(legatoBtn); top.appendChild(presetSel); top.appendChild(chordSel); top.appendChild(rateSel);
   secSeq.appendChild(top);
 
   const body=el('div','seq-body');
@@ -5069,13 +5255,22 @@ function buildSeqSection(){
   const stepsWrap=el('div','seq-steps'); stepEls=[];
   for(let i=0;i<32;i++){
     const d=el('div','seq-step');
-    d.title='Click: activar / acentuar / apagar · rueda del mouse sobre el step: cambiar la nota (semitono) · con una tecla del teclado sostenida, click para asignar esa nota al step';
-    d.addEventListener('click', ()=>{
+    d.title='Click: activar / acentuar / apagar · Shift+click sobre un step activo: ligar (TIE) con la nota anterior, sin retriggear · rueda del mouse sobre el step: cambiar la nota (semitono) · con una tecla del teclado sostenida, click para asignar esa nota al step';
+    d.addEventListener('click', (e)=>{
       const s=seqState.steps[i];
+      if(e.shiftKey){
+        /* SHIFT+click: liga (TIE) este step con la nota que viene sonando;
+           no dispara una nota nueva, solo extiende la anterior. No aplica
+           a un step vacío. */
+        if(s.rest) return;
+        s.tie=!s.tie;
+        renderStep(i);
+        return;
+      }
       if(!s.rest && !s.accent){ s.accent=true; }
-      else if(!s.rest && s.accent){ s.rest=true; s.accent=false; }
-      else if(heldMidis().length){ s.note=heldMidis()[heldMidis().length-1]; s.rest=false; s.accent=false; }
-      else { s.rest=false; s.accent=false; s.note = s.note||60; }
+      else if(!s.rest && s.accent){ s.rest=true; s.accent=false; s.tie=false; }
+      else if(heldMidis().length){ s.note=heldMidis()[heldMidis().length-1]; s.rest=false; s.accent=false; s.tie=false; }
+      else { s.rest=false; s.accent=false; s.tie=false; s.note = s.note||60; }
       renderStep(i);
     });
     d.addEventListener('wheel', (e)=>{
@@ -5092,7 +5287,7 @@ function buildSeqSection(){
   for(let i=0;i<32;i++){ const dot=el('span'); dotsWrap.appendChild(dot); dotEls.push(dot); }
   gridWrap.appendChild(dotsWrap);
   const legend=el('div','seq-legend');
-  legend.innerHTML='<span><span class="dot" style="background:var(--accent)"></span>ACTIVE</span><span><span class="dot" style="background:var(--blue)"></span>ACCENT</span><span><span class="dot" style="background:var(--green)"></span>PLAYING</span>';
+  legend.innerHTML='<span><span class="dot" style="background:var(--accent)"></span>ACTIVE</span><span><span class="dot" style="background:var(--blue)"></span>ACCENT</span><span><span class="dot" style="background:var(--yellow)"></span>TIE (shift+click)</span><span><span class="dot" style="background:var(--green)"></span>PLAYING</span>';
   gridWrap.appendChild(legend);
   body.appendChild(gridWrap);
 
@@ -5100,11 +5295,13 @@ function buildSeqSection(){
 }
 function renderStep(i){
   const s=seqState.steps[i]; const d=stepEls[i]; const dot=dotEls[i];
-  d.classList.toggle('active', !s.rest && !s.accent);
-  d.classList.toggle('accent', !s.rest && s.accent);
-  d.textContent = s.rest ? '' : noteName(s.note);
-  dot.classList.toggle('active', !s.rest && !s.accent);
-  dot.classList.toggle('accent', !s.rest && s.accent);
+  d.classList.toggle('active', !s.rest && !s.accent && !s.tie);
+  d.classList.toggle('accent', !s.rest && s.accent && !s.tie);
+  d.classList.toggle('tie', !s.rest && !!s.tie);
+  d.textContent = s.rest ? '' : (s.tie ? '‿' : noteName(s.note));
+  dot.classList.toggle('active', !s.rest && !s.accent && !s.tie);
+  dot.classList.toggle('accent', !s.rest && s.accent && !s.tie);
+  dot.classList.toggle('tie', !s.rest && !!s.tie);
 }
 function renderAllSteps(){ for(let i=0;i<32;i++) renderStep(i); }
 function noteName(midi){ const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']; return names[midi%12]+(Math.floor(midi/12)-1); }
@@ -5128,6 +5325,20 @@ const SEQ_PRESETS = {
   'Offbeat Stabs': buildSeqPatternFromMotif([null,{off:0,accent:true},null,{off:3},null,{off:0,accent:true},null,{off:7}]),
   'Pentatónica': buildSeqPatternFromMotif([{off:0},{off:3},{off:5},{off:7},{off:10},{off:7},{off:5,accent:true},{off:3}]),
   'Trance Gate': buildSeqPatternFromMotif([{off:0,accent:true},{off:0},{off:12},{off:0},{off:7,accent:true},{off:0},{off:12},{off:0}]),
+  'Arp Up-Down': buildSeqPatternFromMotif([{off:0,accent:true},{off:4},{off:7},{off:12},{off:7},{off:4},{off:0},null]),
+  'Minor Arp': buildSeqPatternFromMotif([{off:0,accent:true},{off:3},{off:7},{off:12},{off:7},{off:3},null,null]),
+  'Sus Bounce': buildSeqPatternFromMotif([{off:0,accent:true},{off:5},{off:7},null,{off:0},{off:5},{off:7},null]),
+  'Fifths Drive': buildSeqPatternFromMotif([{off:0,accent:true},{off:7},{off:0},{off:7},{off:0,accent:true},{off:7},{off:0},{off:7}]),
+  'Chromatic Run': buildSeqPatternFromMotif([{off:0,accent:true},{off:1},{off:2},{off:3},{off:4},{off:3},{off:2},{off:1}]),
+  'House Pluck': buildSeqPatternFromMotif([{off:0,accent:true},null,{off:0},null,{off:3},null,{off:0},null]),
+  'Techno Stab': buildSeqPatternFromMotif([{off:0,accent:true},null,null,{off:0},null,null,{off:0,accent:true},null]),
+  'Syncopated 3s': buildSeqPatternFromMotif([{off:0,accent:true},null,{off:3},null,{off:7},null,{off:3},null]),
+  'Call & Response': buildSeqPatternFromMotif([{off:0,accent:true},{off:4},null,null,{off:7},{off:4},null,null]),
+  'Climb': buildSeqPatternFromMotif([{off:0},{off:2},{off:4},{off:5},{off:7},{off:9},{off:11},{off:12,accent:true}]),
+  'Cascade Down': buildSeqPatternFromMotif([{off:12,accent:true},{off:9},{off:7},{off:5},{off:4},{off:2},{off:0},null]),
+  'Blues Walk': buildSeqPatternFromMotif([{off:0,accent:true},{off:3},{off:5},{off:6},{off:7},{off:5},{off:3},{off:0}]),
+  'Gate Stutter': buildSeqPatternFromMotif([{off:0,accent:true},{off:0},null,{off:0},{off:0,accent:true},{off:0},null,{off:0}]),
+  'Wide Interval': buildSeqPatternFromMotif([{off:0,accent:true},{off:12},{off:3},{off:12},{off:7,accent:true},{off:12},{off:3},{off:12}]),
 };
 function applySeqPreset(name){
   const pattern = SEQ_PRESETS[name];
@@ -5135,6 +5346,38 @@ function applySeqPreset(name){
   seqState.steps.forEach((s,i)=>{ s.note=pattern[i].note; s.rest=pattern[i].rest; s.accent=pattern[i].accent; });
   renderAllSteps();
 }
+/* ======================= MODO ACORDE =======================
+   Cuando chordType no es 'Off', cada nota activa del patrón dispara un
+   acorde completo (root + offsets en semitonos) en vez de la nota sola.
+   El motor ya es parafónico (varias voces a la vez), así que basta con
+   disparar/soltar todas las notas del acorde juntas. */
+const CHORD_TYPES = {
+  'CHORD-OFF': null,
+  'Octava': [0,12],
+  'Quinta': [0,7],
+  'Mayor': [0,4,7],
+  'Menor': [0,3,7],
+  'Sus2': [0,2,7],
+  'Sus4': [0,5,7],
+  'Disminuida': [0,3,6],
+  'Aumentada': [0,4,8],
+  'Mayor 6': [0,4,7,9],
+  'Menor 6': [0,3,7,9],
+  'Dominante 7': [0,4,7,10],
+  'Mayor 7': [0,4,7,11],
+  'Menor 7': [0,3,7,10],
+  'Semidism. 7 (m7b5)': [0,3,6,10],
+  'Disminuida 7': [0,3,6,9],
+  'Add9': [0,4,7,14],
+  'Menor Add9': [0,3,7,14],
+};
+function chordNotesFor(root){
+  const offs = CHORD_TYPES[seqState.chordType];
+  if(!offs) return [root];
+  return offs.map(o=>Math.max(0, Math.min(127, root+o)));
+}
+function seqNotesOn(notes, accent){ notes.forEach(n=>noteOn(n, accent)); }
+function seqNotesOff(notes){ notes.forEach(n=>noteOff(n)); }
 
 /* tempo tomado en vivo de PULSE-9 — este secuenciador ya no tiene perilla
    de tempo propia: usa siempre el BPM que dicta PULSE-9 (120 de respaldo
@@ -5151,9 +5394,37 @@ function stepAction(idx, stepMs){
   stepEls.forEach((e,i)=>e.classList.toggle('current', i===idx));
   dotEls.forEach((e,i)=>e.classList.toggle('current', i===idx));
   const s=seqState.steps[idx];
+  if(seqState.legato){
+    /* LEGATO: sin temporizador de apagado fijo. Un step vacío no corta
+       nada -- deja sonando lo que venía. Un step con nota corta recién
+       ahora la nota (o acorde) anterior (sin hueco) y dispara la nueva.
+       TIE no hace falta acá: ya se comporta igual que un TIE constante. */
+    if(!s.rest){
+      if(seqState.lastPlayingNotes.length) seqNotesOff(seqState.lastPlayingNotes);
+      const notes=chordNotesFor(s.note);
+      seqNotesOn(notes, s.accent);
+      seqState.lastPlayingNotes=notes;
+    }
+    return;
+  }
+  if(s.tie){
+    /* TIE: no dispara nota nueva. Si hay una nota o acorde sonando (del
+       step anterior o de otro TIE previo en la cadena), cancela su apagado
+       programado y lo reprograma más adelante -- así queda sostenido a
+       través de este step, sin retriggear el ataque de la envolvente. */
+    if(seqState.lastPlayingNotes.length){
+      clearTimeout(seqState.tieTimer);
+      const notes=seqState.lastPlayingNotes;
+      seqState.tieTimer=setTimeout(()=>{ seqNotesOff(notes); if(seqState.lastPlayingNotes===notes) seqState.lastPlayingNotes=[]; }, Math.max(30, stepMs*seqState.gate));
+    }
+    return;
+  }
   if(!s.rest){
-    noteOn(s.note, s.accent);
-    setTimeout(()=>noteOff(s.note), Math.max(30, stepMs*seqState.gate));
+    clearTimeout(seqState.tieTimer);
+    const notes=chordNotesFor(s.note);
+    seqNotesOn(notes, s.accent);
+    seqState.lastPlayingNotes=notes;
+    seqState.tieTimer=setTimeout(()=>{ seqNotesOff(notes); if(seqState.lastPlayingNotes===notes) seqState.lastPlayingNotes=[]; }, Math.max(30, stepMs*seqState.gate));
   }
 }
 /* ---- reloj del secuenciador: antes era un setInterval(stepTick, ms) que
@@ -5181,6 +5452,8 @@ function seqClockTick(now, aheadTime){
 window.SharedClock.subscribe(seqClockTick);
 function startClock(resetPos){
   getCtx();
+  clearTimeout(seqState.tieTimer);
+  if(seqState.lastPlayingNotes.length){ seqNotesOff(seqState.lastPlayingNotes); seqState.lastPlayingNotes=[]; }
   if(resetPos) seqState.current=0;
   const c=window.SharedClock.getCtx();
   /* si PULSE-9 ya esta sonando, se alinea exactamente con su proximo
@@ -5192,6 +5465,8 @@ function startClock(resetPos){
 function stopClock(){
   stepEls.forEach(e=>e.classList.remove('current'));
   dotEls.forEach(e=>e.classList.remove('current'));
+  clearTimeout(seqState.tieTimer);
+  if(seqState.lastPlayingNotes.length){ seqNotesOff(seqState.lastPlayingNotes); seqState.lastPlayingNotes=[]; }
 }
 let recStepPtr=0;
 function seqCapture(midi){
@@ -5223,7 +5498,7 @@ if(window.PageManager){
         if(!Array.isArray(page)) return blankSeqPage();
         return Array.from({length:32}, (_,i)=>{
           const s = page[i];
-          return s ? {note:(+s.note||60), rest:!!s.rest, accent:!!s.accent} : {note:60, rest:true, accent:false};
+          return s ? {note:(+s.note||60), rest:!!s.rest, accent:!!s.accent, tie:!!s.tie} : {note:60, rest:true, accent:false, tie:false};
         });
       });
     }
@@ -5435,6 +5710,19 @@ function buildKeyboard(){
     keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(wk);
     attachKey(wk, midi);
   }
+  /* FIX teclas negras desalineadas: .white-key vive dentro de un contenedor
+     flex (.keys) y, aunque su CSS dice width:26px, un flex-item puede
+     encogerse (flex-shrink:1 por defecto) para que el conjunto llene
+     exactamente el ancho del panel. Eso hace que el ancho REAL renderizado
+     de cada tecla blanca sea a veces un poco menor a whiteWidth (26px),
+     y ese desfase se acumula tecla tras tecla. Antes calculábamos la
+     posición de las negras asumiendo 26px fijos -> con teclados anchos
+     (más teclas) el error se notaba cada vez más. Ahora medimos el ancho
+     real ya renderizado de la primera tecla blanca y lo usamos para
+     ubicar negras y etiquetas de octava, así siempre calzan sin importar
+     cuánto se haya encogido el flex-item. */
+  const firstWhite = keysDiv.querySelector('.white-key');
+  const realWhiteWidth = firstWhite ? firstWhite.getBoundingClientRect().width : whiteWidth;
   const blackSemis=[1,3,6,8,10]; const posInOctave=[0,1,3,4,5];
   const totalOctaves=Math.ceil(totalWhiteKeys/7);
   for(let o=0;o<totalOctaves;o++){
@@ -5443,14 +5731,14 @@ function buildKeyboard(){
       if(whiteIndex+1>=totalWhiteKeys) return; // no hay tecla blanca a la derecha: esta negra no entra
       const midi=START_NOTE+o*12+semi;
       const bk=el('div','black-key');
-      bk.style.left=((whiteIndex+1)*whiteWidth-blackWidth/2)+'px';
+      bk.style.left=((whiteIndex+1)*realWhiteWidth-blackWidth/2)+'px';
       keysDiv.appendChild(bk);
       keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(bk);
       attachKey(bk, midi);
     });
     if(o*7<totalWhiteKeys){
       const lbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+o));
-      lbl.style.left=(o*7*whiteWidth+whiteWidth/2)+'px';
+      lbl.style.left=(o*7*realWhiteWidth+realWhiteWidth/2)+'px';
       octLabelsDiv.appendChild(lbl);
     }
   }
@@ -5521,8 +5809,10 @@ holdBtn.addEventListener('click', ()=>{
 const linkBtn=document.getElementById('linkBtn-b');
 linkBtn.addEventListener('click', ()=>{ window.__tetraDual.linked=!window.__tetraDual.linked; syncLinkButtons(); });
 syncLinkButtons();
+/* idem TETRA B: acotado solo al modulo del teclado. */
 const appContainerEl=document.getElementById('app-b');
-if(appContainerEl) appContainerEl.addEventListener('pointerenter', ()=>{ window.__tetraDual.active='B'; });
+const keysModuleEl_b=appContainerEl ? appContainerEl.querySelector('.mod-keys') : null;
+if(keysModuleEl_b) keysModuleEl_b.addEventListener('pointerenter', ()=>{ window.__tetraDual.active='B'; });
 
 const KEY_OFFSETS={
   'z':12,'s':13,'x':14,'d':15,'c':16,'v':17,'g':18,'b':19,'h':20,'n':21,'j':22,'m':23,',':24,
@@ -6819,6 +7109,85 @@ const FACTORY_DRUM_PRESETS = {
     chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
     crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
   },
+  'House Groove': {
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    chat:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    ohat:  [0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0],
+  },
+  'Techno Driving': {
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+    rim:   [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
+    ohat:  [0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0],
+  },
+  'Reggaeton / Dembow': {
+    kick:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0],
+    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+  },
+  'Boom Bap': {
+    kick:  [1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    chat:  [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0],
+  },
+  'Drum & Bass': {
+    kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,1,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,0],
+    chat:  [1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1, 1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1],
+  },
+  'Dubstep Half-Time': {
+    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    chat:  [1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,1, 1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,1],
+    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+  },
+  'Afrobeat': {
+    kick:  [1,0,0,1, 0,0,1,0, 1,0,0,0, 0,1,0,0, 1,0,0,1, 0,0,1,0, 1,0,0,0, 0,1,0,0],
+    rim:   [0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1],
+    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+  },
+  'Funk Shuffle': {
+    kick:  [1,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,1,0, 1,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,1,0],
+    snare: [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0],
+    chat:  [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
+  },
+  'Disco': {
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+    chat:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
+    ohat:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    rim:   [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+  },
+  'Latin Percussion': {
+    kick:  [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
+    rim:   [0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,0, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,0],
+    chat:  [1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1],
+  },
+  'Jungle Break': {
+    kick:  [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1, 1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,0],
+    snare: [0,0,0,1, 1,0,0,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 1,0,0,0, 0,1,0,1, 0,0,0,0],
+    chat:  [1,1,1,0, 1,1,0,1, 1,0,1,1, 1,1,0,1, 1,1,1,0, 1,1,0,1, 1,0,1,1, 1,1,0,1],
+  },
+  'Minimal Techno': {
+    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
+    chat:  [0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1],
+    rim:   [0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0],
+  },
+  'Lo-Fi Chill': {
+    kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    chat:  [1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,0, 1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,0],
+  },
+  'Drill': {
+    kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,1,0,0],
+    snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    chat:  [1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1, 1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1],
+  },
+  'Motorik/Krautrock': {
+    kick:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
+    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+  },
 };
 function applyDrumPreset(name){
   const preset = FACTORY_DRUM_PRESETS[name];
@@ -6831,6 +7200,7 @@ function applyDrumPreset(name){
 }
 (function initDrumPresetSelect(){
   const sel = $('drum-preset');
+  sel.title = 'Cargar un preset de patrón en la página actual';
   Object.keys(FACTORY_DRUM_PRESETS).forEach(name=>{
     const op=document.createElement('option'); op.value=name; op.textContent=name;
     sel.appendChild(op);
