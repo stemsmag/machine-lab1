@@ -85,16 +85,6 @@
   .bpm-led-dot.on{background:var(--accent); box-shadow:0 0 7px var(--accent-glow);}
   .bpm-indicator .bpm-led-txt{font-size:8.5px; letter-spacing:1px; color:var(--text-faint); font-weight:700;}
   .bpm-indicator .bpm-led-val{font-size:9.5px; color:var(--text-dim); font-weight:700; min-width:20px; text-align:left;}
-  .bpm-arpsync-btn{
-    background:transparent; color:var(--text-faint); border:1px solid var(--border-soft); border-radius:14px;
-    font-size:7.5px; font-weight:700; letter-spacing:.5px; padding:2px 6px; cursor:pointer; flex:0 0 auto; line-height:1.2;
-  }
-  .bpm-arpsync-btn:hover{border-color:var(--accent); color:var(--accent);}
-  .bpm-arpsync-btn.active{background:var(--accent); color:#1a0f00; border-color:var(--accent);}
-  .voices-select, .tb-select{
-    background:var(--panel-alt); color:var(--text); border:1px solid var(--border); border-radius:7px;
-    font-size:11.5px; padding:5px 8px; cursor:pointer;
-  }
   .gear-btn{
     width:30px; height:30px; border-radius:8px; background:var(--panel-alt); border:1px solid var(--border);
     color:var(--text-dim); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:14px;
@@ -225,7 +215,7 @@
   }
   .knob-indicator{
     position:absolute; top:3px; left:50%; width:2px; height:38%;
-    background:var(--accent); transform-origin:1px 60%; margin-left:-1px;
+    background:var(--accent); transform-origin:1px 100%; margin-left:-1px;
     border-radius:1.5px; box-shadow:0 0 4px var(--accent-glow);
   }
   .knob-label{font-size:clamp(6.5px,2cqw,9px); color:var(--text-dim); text-align:center; letter-spacing:.3px; max-width:84px; line-height:1.2; font-weight:500;}
@@ -273,6 +263,30 @@
   .sel-knob-dot{position:absolute; top:2px; left:50%; width:3px; height:3px; margin-left:-1.5px; border-radius:50%; background:var(--accent); box-shadow:0 0 3px var(--accent-glow);}
   .sel-knob-label{font-size:clamp(6.5px,2cqw,9px); color:var(--text-dim); text-align:center; letter-spacing:.3px; line-height:1.2; font-weight:500;}
   .sel-knob-sub{font-size:6.5px; color:var(--text-faint); letter-spacing:.3px; min-height:8px;}
+
+  /* ===== Dial-knob: perilla analógica con los valores impresos alrededor,
+     como los números en la esfera de un reloj (usada en Voices y Unison) ===== */
+  .dial-knob-outer{display:flex; flex-direction:column; align-items:center; gap:2px; user-select:none;}
+  .dial-knob-wrap{position:relative; width:36px; height:36px; display:flex; align-items:center; justify-content:center; flex:0 0 auto;}
+  .dial-knob{
+    width:20px; height:20px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #2f323a, #131419 72%);
+    border:1px solid #000; position:relative; cursor:ns-resize; z-index:2;
+    box-shadow:0 2px 5px rgba(0,0,0,.5), inset 0 0 0 1px #3a3d46;
+    touch-action:none;
+  }
+  .dial-knob-indicator{
+    position:absolute; top:2px; left:50%; width:2px; height:36%;
+    background:var(--accent); transform-origin:1px 100%; margin-left:-1px;
+    border-radius:1.5px; box-shadow:0 0 4px var(--accent-glow);
+  }
+  .dial-knob-ticks{position:absolute; inset:0; pointer-events:none;}
+  .dial-knob-tick{
+    position:absolute; font-size:7px; font-weight:700; color:var(--text-faint);
+    transform:translate(-50%,-50%); line-height:1; transition:color .1s;
+  }
+  .dial-knob-tick.active{color:var(--accent); text-shadow:0 0 4px var(--accent-glow);}
+  .dial-knob-outer .knob-label{margin-top:0;}
 
   .sw.hdr-sw{width:clamp(18px,7cqw,26px); height:clamp(10px,3.8cqw,14px); flex:0 0 auto;}
   .selector{display:flex; flex-direction:column; gap:2px; background:#0c0d11; border-radius:6px; padding:2px; border:1px solid #000; max-width:100%;}
@@ -609,24 +623,9 @@
     </div>
 
     <div class="topbar-right">
-      <div class="tb-group">
-        <span class="tb-label">Voices</span>
-        <select class="voices-select" id="voicesSelect-a">
-          <option value="4">4</option><option value="6">6</option><option value="8" selected>8</option><option value="12">12</option>
-        </select>
-      </div>
-      <div class="tb-group">
-        <span class="tb-label">Mode</span>
-        <select class="voices-select" id="modeSelect-a">
-          <option value="mono">MONO</option><option value="uni">UNI</option><option value="poly" selected>POLY</option>
-        </select>
-      </div>
-      <div class="tb-group">
-        <span class="tb-label">Unison</span>
-        <select class="voices-select" id="unisonSelect-a">
-          <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
-        </select>
-      </div>
+      <div class="tb-group" id="voicesSlot-a"></div>
+      <div class="tb-group" id="modeSlot-a"></div>
+      <div class="tb-group" id="unisonSlot-a"></div>
       <div class="tb-group"><span class="midi-dot" id="midiDotTop-a"></span><span class="tb-label">MIDI</span></div>
       <div class="tb-group tb-master" id="masterVolSlot-a"></div>
       <div class="gear-btn" id="gearBtn-a">⚙</div>
@@ -711,7 +710,6 @@
           <span class="bpm-led-dot" id="bpmLed-a"></span>
           <span class="bpm-led-txt">BPM</span>
           <span class="bpm-led-val" id="bpmVal-a">118</span>
-          <button class="bpm-arpsync-btn" id="arpDownbeatBtn-a" type="button" title="Con ARP encendido, alinea el primer golpe de tecla con el primer beat (step 0) de la página de PULSE-9">1ST</button>
         </div>
       </div>
       <div class="module-body keys-wrap">
@@ -762,24 +760,9 @@
     </div>
 
     <div class="topbar-right">
-      <div class="tb-group">
-        <span class="tb-label">Voices</span>
-        <select class="voices-select" id="voicesSelect-b">
-          <option value="4">4</option><option value="6">6</option><option value="8" selected>8</option><option value="12">12</option>
-        </select>
-      </div>
-      <div class="tb-group">
-        <span class="tb-label">Mode</span>
-        <select class="voices-select" id="modeSelect-b">
-          <option value="mono">MONO</option><option value="uni">UNI</option><option value="poly" selected>POLY</option>
-        </select>
-      </div>
-      <div class="tb-group">
-        <span class="tb-label">Unison</span>
-        <select class="voices-select" id="unisonSelect-b">
-          <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option>
-        </select>
-      </div>
+      <div class="tb-group" id="voicesSlot-b"></div>
+      <div class="tb-group" id="modeSlot-b"></div>
+      <div class="tb-group" id="unisonSlot-b"></div>
       <div class="tb-group"><span class="midi-dot" id="midiDotTop-b"></span><span class="tb-label">MIDI</span></div>
       <div class="tb-group tb-master" id="masterVolSlot-b"></div>
       <div class="gear-btn" id="gearBtn-b">⚙</div>
@@ -864,7 +847,6 @@
           <span class="bpm-led-dot" id="bpmLed-b"></span>
           <span class="bpm-led-txt">BPM</span>
           <span class="bpm-led-val" id="bpmVal-b">118</span>
-          <button class="bpm-arpsync-btn" id="arpDownbeatBtn-b" type="button" title="Con ARP encendido, alinea el primer golpe de tecla con el primer beat (step 0) de la página de PULSE-9">1ST</button>
         </div>
       </div>
       <div class="module-body keys-wrap">
@@ -1868,7 +1850,6 @@ function panic(){
   noteSlots=[];
   arpState.heldNotes.forEach(n=>highlightKey(n,false));
   arpState.heldNotes=[]; arpHeldPointers.clear();
-  pendingKeySync.forEach(tid=>clearTimeout(tid)); pendingKeySync.clear();
   sustainedNotes.clear();
   if(holdOn){ holdOn=false; if(holdBtn) holdBtn.classList.remove('active'); }
   if(c){ ampGain.gain.cancelScheduledValues(c.currentTime); ampGain.gain.setValueAtTime(0,c.currentTime); }
@@ -1877,44 +1858,21 @@ function panic(){
 }
 
 /* ======================= WRAPPER (routes through arpeggiador y HOLD) ======================= */
-/* Comportamiento de "hold" tipo NOVA: mientras el arp está en ON, una nota
-   queda sonando dentro de la secuencia del arpegiador aunque sueltes la tecla.
+/* Con el ARP encendido, una nota suena dentro del patrón mientras la tecla
+   está físicamente presionada -como en un arpegiador normal-: al soltarla,
+   sale del patrón y su luz se apaga. (Antes la nota quedaba "trabada" en
+   el patrón para siempre al soltar la tecla, incluso sin HOLD activo -eso
+   se sentía como un HOLD fantasma y ya está corregido.)
    Si no hay ninguna tecla físicamente presionada y tocás una nota nueva, se
    limpia el hold anterior y arranca de cero; si hay teclas presionadas
    (acorde), la nota nueva se suma.
-   Además, el botón HOLD del teclado sostiene cualquier nota (arp ON o OFF):
-   al soltar la tecla la nota sigue sonando hasta que se apague HOLD o se
-   presione PANIC. */
-let arpDownbeatSyncOn = false; // 1ST: con el ARP encendido, alinea el primer golpe con el step 0 (downbeat) de PULSE-9
-const pendingKeySync = new Map(); // midi -> timeoutId, notas de teclado esperando el downbeat (1ST)
+   El botón HOLD del teclado sí sostiene la nota a propósito (arp ON o OFF):
+   al soltar la tecla la nota sigue sonando/en el patrón hasta que se apague
+   HOLD o se presione PANIC. */
 function keyDown(midi){
   seqCapture(midi);
   sustainedNotes.delete(midi);
   if(state.arp.on){
-    const isFreshStart = arpState.heldNotes.length===0 && arpHeldPointers.size===0;
-    if(isFreshStart && arpDownbeatSyncOn && window.pulse9 && window.pulse9.getMsUntilStepZero){
-      const delay = window.pulse9.getMsUntilStepZero();
-      if(delay!==null){
-        highlightKey(midi,true);
-        if(pendingKeySync.has(midi)) clearTimeout(pendingKeySync.get(midi));
-        const tid=setTimeout(()=>{
-          pendingKeySync.delete(midi);
-          if(!arpState.heldNotes.includes(midi)) arpState.heldNotes.push(midi);
-          arpHeldPointers.add(midi);
-          // arranca el patrón del arpegio justo en el downbeat de PULSE-9
-          stopArpClock(false);
-          arpState.stepIndex=0; arpState.loopCount=0;
-          /* dispara el primer paso ya mismo (estamos exactamente en el
-             downbeat) y deja el acumulador armado para que el resto del
-             patron lo continue el latido unico de SharedClock. */
-          arpTimer=true;
-          arpNextTime = window.SharedClock.getCtx().currentTime + arpIntervalMs()/1000;
-          arpStepAction();
-        }, delay);
-        pendingKeySync.set(midi, tid);
-        return;
-      }
-    }
     if(!arpState.heldNotes.includes(midi)){
       if(arpHeldPointers.size===0 && arpState.heldNotes.length>0){
         arpState.heldNotes.forEach(n=>highlightKey(n,false));
@@ -1929,16 +1887,23 @@ function keyDown(midi){
   }
 }
 function keyUp(midi){
-  if(pendingKeySync.has(midi)){
-    // la tecla se soltó antes de llegar al downbeat: se cancela, nunca llegó a sonar
-    clearTimeout(pendingKeySync.get(midi));
-    pendingKeySync.delete(midi);
-    highlightKey(midi,false);
-    return;
-  }
   if(state.arp.on){
     arpHeldPointers.delete(midi);
-    // la nota queda "en hold" dentro del arpegiador aunque se suelte la tecla
+    if(!holdOn){
+      // sin HOLD: al soltar la tecla, la nota sale del patrón del arpegiador
+      const idx=arpState.heldNotes.indexOf(midi);
+      if(idx>-1) arpState.heldNotes.splice(idx,1);
+      highlightKey(midi,false);
+      if(arpState.currentNote===midi){ noteOff(midi); arpState.currentNote=null; }
+      /* OJO: no se detiene arpTimer acá aunque no queden notas sostenidas.
+         El reloj del arp debe seguir latiendo (arpStepAction ya no hace
+         nada si buildArpSequence() está vacío) para estar listo apenas se
+         presione la próxima tecla; si se paraba acá, no había nada que lo
+         reactivara al tocar una tecla nueva y el arp se quedaba mudo hasta
+         apagar y prender el botón ARP de nuevo. */
+    }
+    // con HOLD activo, la nota queda a propósito dentro del patrón hasta
+    // que se apague HOLD o se presione PANIC.
   } else if(holdOn){
     sustainedNotes.add(midi);
     // la nota sigue sonando (HOLD activo); no se llama a noteOff hasta soltar HOLD
@@ -2054,6 +2019,12 @@ function makeSelector(label, opts_list, initial, onChange, horizontal){
     sel.children[idx].classList.add('active');
     onChange(opts_list[idx].value);
   }
+  wrap.setValue=(val)=>{
+    const idx=opts_list.findIndex(o=>o.value===val);
+    if(idx<0) return;
+    [...sel.children].forEach(c=>c.classList.remove('active'));
+    sel.children[idx].classList.add('active');
+  };
   return wrap;
 }
 function makeSelectorKnob(label, opts_list, initial, onChange){
@@ -2103,6 +2074,67 @@ function makeSelectorKnob(label, opts_list, initial, onChange){
   }
   return wrap;
 }
+/* Perilla con los valores impresos alrededor del cuerpo, como los números
+   de la esfera de un reloj (p.ej. Voices: 4 6 8 12 / Unison: 1 2 3 4).
+   Interacción igual a los demás knobs de selección: click avanza al
+   siguiente valor, arrastrar verticalmente salta varios pasos. */
+function makeDialKnob(label, opts_list, initial, onChange){
+  const outer=el('div','dial-knob-outer');
+  const wrap=el('div','dial-knob-wrap');
+  const knob=el('div','dial-knob');
+  const ind=el('div','dial-knob-indicator'); knob.appendChild(ind);
+  const ticksWrap=el('div','dial-knob-ticks');
+  const n=opts_list.length;
+  const sweep=200, tickRadius=17; // grados de barrido total y radio (px) donde se imprimen los numeros
+  const tickEls=opts_list.map((o,i)=>{
+    const angleDeg = n>1 ? -sweep/2+(i/(n-1))*sweep : 0;
+    const rad = angleDeg*Math.PI/180;
+    const x=Math.sin(rad)*tickRadius, y=-Math.cos(rad)*tickRadius;
+    const t=el('div','dial-knob-tick', String(o.label!==undefined?o.label:o.value));
+    t.style.left=`calc(50% + ${x}px)`; t.style.top=`calc(50% + ${y}px)`;
+    ticksWrap.appendChild(t);
+    return t;
+  });
+  wrap.appendChild(ticksWrap); wrap.appendChild(knob);
+  outer.appendChild(wrap);
+  if(label) outer.appendChild(el('div','knob-label',label));
+  let idx=Math.max(0, opts_list.findIndex(o=>o.value===initial));
+  function render(){
+    const angleDeg = n>1 ? -sweep/2+(idx/(n-1))*sweep : 0;
+    ind.style.transform=`rotate(${angleDeg}deg)`;
+    tickEls.forEach((t,i)=>t.classList.toggle('active', i===idx));
+  }
+  render();
+  function setIdx(newIdx, fire){
+    newIdx=Math.max(0,Math.min(n-1,newIdx));
+    if(newIdx!==idx){ idx=newIdx; render(); if(fire!==false) onChange(opts_list[idx].value); }
+  }
+  let dragging=false, startY=0, startIdx=0;
+  knob.addEventListener('click', e=>{
+    if(dragging) return;
+    if(learnModeOn){ e.preventDefault(); e.stopPropagation(); armMidiTarget(outer, midiApply, label); return; }
+    setIdx((idx+1)%n);
+  });
+  knob.addEventListener('pointerdown', e=>{
+    if(learnModeOn) return;
+    dragging=false; startY=e.clientY; startIdx=idx; knob.setPointerCapture(e.pointerId);
+  });
+  knob.addEventListener('pointermove', e=>{
+    if(e.buttons!==1) return;
+    const dy=startY-e.clientY;
+    if(Math.abs(dy)>10) dragging=true;
+    if(!dragging) return;
+    const steps=Math.round(dy/22);
+    setIdx(startIdx+steps);
+  });
+  knob.addEventListener('pointerup', ()=>{ setTimeout(()=>dragging=false,0); });
+  function midiApply(v127){
+    const newIdx=Math.min(n-1, Math.floor((v127/128)*n));
+    setIdx(newIdx);
+  }
+  outer.setValue=(val)=>{ const i=opts_list.findIndex(o=>o.value===val); if(i>-1) setIdx(i, false); };
+  return outer;
+}
 function makeMiniSelect(label, opts_list, initial, onChange){
   const wrap=el('div','col');
   const sel=document.createElement('select'); sel.className='mini-select';
@@ -2150,6 +2182,7 @@ function boxedPwr(title, pwrOn, onPwr, ...children){
 
 /* ======================= CONTROLLERS ======================= */
 const secControllers=document.getElementById('sec-controllers-a');
+let voicesDialWidget=null, modeSwitchWidget=null, unisonDialWidget=null;
 function buildControllersSection(){
   secControllers.innerHTML='';
   const tuneKnob=makeKnob({min:-12,max:12,value:state.tune,step:1,label:'TUNE',format:v=>v+'st', onChange:v=>{state.tune=v; updateLiveAllOsc();}});
@@ -2165,10 +2198,9 @@ function buildControllersSection(){
   const topRow=el('div','row'); topRow.appendChild(tuningBox); topRow.appendChild(swBox);
   secControllers.appendChild(topRow);
 
-  const modeSelectTop=document.getElementById('modeSelect-a');
-  if(modeSelectTop) modeSelectTop.value=state.mode;
-  const unisonSelectTop=document.getElementById('unisonSelect-a');
-  if(unisonSelectTop) unisonSelectTop.value=state.unison;
+  if(voicesDialWidget && voicesDialWidget.setValue) voicesDialWidget.setValue(MAX_VOICES);
+  if(modeSwitchWidget && modeSwitchWidget.setValue) modeSwitchWidget.setValue(state.mode);
+  if(unisonDialWidget && unisonDialWidget.setValue) unisonDialWidget.setValue(state.unison);
 }
 buildControllersSection();
 
@@ -2784,43 +2816,51 @@ let octaveShift=0;
 function baseNote(){ return BASE_START_NOTE + octaveShift*12; }
 const whiteOffsets=[0,2,4,5,7,9,11];
 const keyEls={};
+const whiteWidth=26, blackWidth=16;
+/* Cuántas teclas blancas hacen falta para llenar TODO el ancho visible del
+   teclado, sin dejar franja negra vacía al final. Antes se dibujaba un
+   número fijo de octavas + 1 tecla "extra", que alcanzaba en algunos
+   anchos de panel pero dejaba espacio sobrante en otros (a veces falta
+   una tecla, a veces dos, según el ancho real disponible). Ahora se mide
+   el ancho real del contenedor y se generan las teclas necesarias,
+   cualquiera sea ese ancho. */
+function whiteKeysNeeded(){
+  const minWhiteKeys = NUM_OCTAVES*7+1; // mínimo razonable si aún no hay ancho medible
+  const w = keysDiv.clientWidth || keysDiv.getBoundingClientRect().width;
+  if(!w) return minWhiteKeys;
+  return Math.max(minWhiteKeys, Math.ceil(w/whiteWidth));
+}
 function buildKeyboard(){
   const START_NOTE=baseNote();
   keysDiv.innerHTML=''; octLabelsDiv.innerHTML=''; for(const k in keyEls) delete keyEls[k];
-  for(let o=0;o<NUM_OCTAVES;o++){
-    for(let i=0;i<7;i++){
-      const midi=START_NOTE+o*12+whiteOffsets[i];
-      const wk=el('div','white-key');
-      keysDiv.appendChild(wk);
-      keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(wk);
-      attachKey(wk, midi);
-    }
+  const totalWhiteKeys=whiteKeysNeeded();
+  for(let i=0;i<totalWhiteKeys;i++){
+    const o=Math.floor(i/7), pos=i%7;
+    const midi=START_NOTE+o*12+whiteOffsets[pos];
+    const wk=el('div','white-key');
+    keysDiv.appendChild(wk);
+    keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(wk);
+    attachKey(wk, midi);
   }
-  // tecla extra: el Do de la octava siguiente, para no dejar espacio vacío al final
-  const extraMidi=START_NOTE+NUM_OCTAVES*12;
-  const extraKey=el('div','white-key');
-  keysDiv.appendChild(extraKey);
-  keyEls[extraMidi]=keyEls[extraMidi]||[]; keyEls[extraMidi].push(extraKey);
-  attachKey(extraKey, extraMidi);
-  const whiteWidth=26, blackWidth=16;
-  for(let o=0;o<NUM_OCTAVES;o++){
-    const blackSemis=[1,3,6,8,10]; const posInOctave=[0,1,3,4,5];
+  const blackSemis=[1,3,6,8,10]; const posInOctave=[0,1,3,4,5];
+  const totalOctaves=Math.ceil(totalWhiteKeys/7);
+  for(let o=0;o<totalOctaves;o++){
     blackSemis.forEach((semi,bi)=>{
+      const whiteIndex=o*7+posInOctave[bi];
+      if(whiteIndex+1>=totalWhiteKeys) return; // no hay tecla blanca a la derecha: esta negra no entra
       const midi=START_NOTE+o*12+semi;
       const bk=el('div','black-key');
-      const whiteIndex=o*7+posInOctave[bi];
       bk.style.left=((whiteIndex+1)*whiteWidth-blackWidth/2)+'px';
       keysDiv.appendChild(bk);
       keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(bk);
       attachKey(bk, midi);
     });
-    const lbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+o));
-    lbl.style.left=(o*7*whiteWidth+whiteWidth/2)+'px';
-    octLabelsDiv.appendChild(lbl);
+    if(o*7<totalWhiteKeys){
+      const lbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+o));
+      lbl.style.left=(o*7*whiteWidth+whiteWidth/2)+'px';
+      octLabelsDiv.appendChild(lbl);
+    }
   }
-  const extraLbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+NUM_OCTAVES));
-  extraLbl.style.left=(NUM_OCTAVES*7*whiteWidth+whiteWidth/2)+'px';
-  octLabelsDiv.appendChild(extraLbl);
 }
 const activePointerNotes=new Map(); // pointerId -> midi (para soltar notas de forma robusta)
 function attachKey(elx, midi){
@@ -2842,6 +2882,20 @@ function attachKey(elx, midi){
 }
 function highlightKey(midi, on){ (keyEls[midi]||[]).forEach(e=>e.classList.toggle('active',on)); }
 buildKeyboard();
+/* si cambia el ancho disponible del teclado (resize de ventana, cambio de
+   layout, panel que recién se hace visible) se recalculan las teclas para
+   seguir sin dejar espacio negro vacío. */
+if(window.ResizeObserver){
+  let lastKeysWidth=keysDiv.clientWidth;
+  let resizeRebuildTimer=null;
+  new ResizeObserver(()=>{
+    const w=keysDiv.clientWidth;
+    if(w===lastKeysWidth) return;
+    lastKeysWidth=w;
+    clearTimeout(resizeRebuildTimer);
+    resizeRebuildTimer=setTimeout(buildKeyboard, 120);
+  }).observe(keysDiv);
+}
 
 /* Botones para desplazar el rango de octavas del teclado */
 function buildOctShiftButtons(){
@@ -2865,19 +2919,6 @@ holdBtn.addEventListener('click', ()=>{
   if(!holdOn){
     sustainedNotes.forEach(m=>noteOff(m));
     sustainedNotes.clear();
-  }
-});
-
-/* 1ST: con el ARP encendido, alinea el ataque del primer golpe de tecla
-   (el que arranca el patrón del arpegio) con el primer beat (step 0) de la
-   página que está sonando en PULSE-9. */
-const arpDownbeatBtn=document.getElementById('arpDownbeatBtn-a');
-arpDownbeatBtn.addEventListener('click', ()=>{
-  arpDownbeatSyncOn=!arpDownbeatSyncOn;
-  arpDownbeatBtn.classList.toggle('active', arpDownbeatSyncOn);
-  if(!arpDownbeatSyncOn){
-    pendingKeySync.forEach((tid,midi)=>{ clearTimeout(tid); highlightKey(midi,false); });
-    pendingKeySync.clear();
   }
 });
 
@@ -3013,16 +3054,17 @@ initMidi();
     }
   });
 
-  const voicesSelect=document.getElementById('voicesSelect-a');
-  voicesSelect.addEventListener('change', ()=>{ MAX_VOICES=parseInt(voicesSelect.value); });
+  const voicesSlot=document.getElementById('voicesSlot-a');
+  voicesDialWidget=makeDialKnob('VOICES', [{value:4,label:'4'},{value:6,label:'6'},{value:8,label:'8'},{value:12,label:'12'}], MAX_VOICES, v=>{ MAX_VOICES=v; });
+  voicesSlot.appendChild(voicesDialWidget);
 
-  const modeSelect=document.getElementById('modeSelect-a');
-  modeSelect.value=state.mode;
-  modeSelect.addEventListener('change', ()=>{ state.mode=modeSelect.value; });
+  const modeSlot=document.getElementById('modeSlot-a');
+  modeSwitchWidget=makeSelector('MODE', [{value:'mono',label:'MONO'},{value:'uni',label:'UNI'},{value:'poly',label:'POLY'}], state.mode, v=>{ state.mode=v; }, true);
+  modeSlot.appendChild(modeSwitchWidget);
 
-  const unisonSelect=document.getElementById('unisonSelect-a');
-  unisonSelect.value=state.unison;
-  unisonSelect.addEventListener('change', ()=>{ state.unison=+unisonSelect.value; });
+  const unisonSlot=document.getElementById('unisonSlot-a');
+  unisonDialWidget=makeDialKnob('UNISON', [{value:1,label:'1'},{value:2,label:'2'},{value:3,label:'3'},{value:4,label:'4'}], state.unison, v=>{ state.unison=v; });
+  unisonSlot.appendChild(unisonDialWidget);
 })();
 
 /* ======================= PRESETS ======================= */
@@ -4401,7 +4443,6 @@ function panic(){
   noteSlots=[];
   arpState.heldNotes.forEach(n=>highlightKey(n,false));
   arpState.heldNotes=[]; arpHeldPointers.clear();
-  pendingKeySync.forEach(tid=>clearTimeout(tid)); pendingKeySync.clear();
   sustainedNotes.clear();
   if(holdOn){ holdOn=false; if(holdBtn) holdBtn.classList.remove('active'); }
   if(c){ ampGain.gain.cancelScheduledValues(c.currentTime); ampGain.gain.setValueAtTime(0,c.currentTime); }
@@ -4410,44 +4451,21 @@ function panic(){
 }
 
 /* ======================= WRAPPER (routes through arpeggiador y HOLD) ======================= */
-/* Comportamiento de "hold" tipo NOVA: mientras el arp está en ON, una nota
-   queda sonando dentro de la secuencia del arpegiador aunque sueltes la tecla.
+/* Con el ARP encendido, una nota suena dentro del patrón mientras la tecla
+   está físicamente presionada -como en un arpegiador normal-: al soltarla,
+   sale del patrón y su luz se apaga. (Antes la nota quedaba "trabada" en
+   el patrón para siempre al soltar la tecla, incluso sin HOLD activo -eso
+   se sentía como un HOLD fantasma y ya está corregido.)
    Si no hay ninguna tecla físicamente presionada y tocás una nota nueva, se
    limpia el hold anterior y arranca de cero; si hay teclas presionadas
    (acorde), la nota nueva se suma.
-   Además, el botón HOLD del teclado sostiene cualquier nota (arp ON o OFF):
-   al soltar la tecla la nota sigue sonando hasta que se apague HOLD o se
-   presione PANIC. */
-let arpDownbeatSyncOn = false; // 1ST: con el ARP encendido, alinea el primer golpe con el step 0 (downbeat) de PULSE-9
-const pendingKeySync = new Map(); // midi -> timeoutId, notas de teclado esperando el downbeat (1ST)
+   El botón HOLD del teclado sí sostiene la nota a propósito (arp ON o OFF):
+   al soltar la tecla la nota sigue sonando/en el patrón hasta que se apague
+   HOLD o se presione PANIC. */
 function keyDown(midi){
   seqCapture(midi);
   sustainedNotes.delete(midi);
   if(state.arp.on){
-    const isFreshStart = arpState.heldNotes.length===0 && arpHeldPointers.size===0;
-    if(isFreshStart && arpDownbeatSyncOn && window.pulse9 && window.pulse9.getMsUntilStepZero){
-      const delay = window.pulse9.getMsUntilStepZero();
-      if(delay!==null){
-        highlightKey(midi,true);
-        if(pendingKeySync.has(midi)) clearTimeout(pendingKeySync.get(midi));
-        const tid=setTimeout(()=>{
-          pendingKeySync.delete(midi);
-          if(!arpState.heldNotes.includes(midi)) arpState.heldNotes.push(midi);
-          arpHeldPointers.add(midi);
-          // arranca el patrón del arpegio justo en el downbeat de PULSE-9
-          stopArpClock(false);
-          arpState.stepIndex=0; arpState.loopCount=0;
-          /* dispara el primer paso ya mismo (estamos exactamente en el
-             downbeat) y deja el acumulador armado para que el resto del
-             patron lo continue el latido unico de SharedClock. */
-          arpTimer=true;
-          arpNextTime = window.SharedClock.getCtx().currentTime + arpIntervalMs()/1000;
-          arpStepAction();
-        }, delay);
-        pendingKeySync.set(midi, tid);
-        return;
-      }
-    }
     if(!arpState.heldNotes.includes(midi)){
       if(arpHeldPointers.size===0 && arpState.heldNotes.length>0){
         arpState.heldNotes.forEach(n=>highlightKey(n,false));
@@ -4462,16 +4480,23 @@ function keyDown(midi){
   }
 }
 function keyUp(midi){
-  if(pendingKeySync.has(midi)){
-    // la tecla se soltó antes de llegar al downbeat: se cancela, nunca llegó a sonar
-    clearTimeout(pendingKeySync.get(midi));
-    pendingKeySync.delete(midi);
-    highlightKey(midi,false);
-    return;
-  }
   if(state.arp.on){
     arpHeldPointers.delete(midi);
-    // la nota queda "en hold" dentro del arpegiador aunque se suelte la tecla
+    if(!holdOn){
+      // sin HOLD: al soltar la tecla, la nota sale del patrón del arpegiador
+      const idx=arpState.heldNotes.indexOf(midi);
+      if(idx>-1) arpState.heldNotes.splice(idx,1);
+      highlightKey(midi,false);
+      if(arpState.currentNote===midi){ noteOff(midi); arpState.currentNote=null; }
+      /* OJO: no se detiene arpTimer acá aunque no queden notas sostenidas.
+         El reloj del arp debe seguir latiendo (arpStepAction ya no hace
+         nada si buildArpSequence() está vacío) para estar listo apenas se
+         presione la próxima tecla; si se paraba acá, no había nada que lo
+         reactivara al tocar una tecla nueva y el arp se quedaba mudo hasta
+         apagar y prender el botón ARP de nuevo. */
+    }
+    // con HOLD activo, la nota queda a propósito dentro del patrón hasta
+    // que se apague HOLD o se presione PANIC.
   } else if(holdOn){
     sustainedNotes.add(midi);
     // la nota sigue sonando (HOLD activo); no se llama a noteOff hasta soltar HOLD
@@ -4587,6 +4612,12 @@ function makeSelector(label, opts_list, initial, onChange, horizontal){
     sel.children[idx].classList.add('active');
     onChange(opts_list[idx].value);
   }
+  wrap.setValue=(val)=>{
+    const idx=opts_list.findIndex(o=>o.value===val);
+    if(idx<0) return;
+    [...sel.children].forEach(c=>c.classList.remove('active'));
+    sel.children[idx].classList.add('active');
+  };
   return wrap;
 }
 function makeSelectorKnob(label, opts_list, initial, onChange){
@@ -4636,6 +4667,67 @@ function makeSelectorKnob(label, opts_list, initial, onChange){
   }
   return wrap;
 }
+/* Perilla con los valores impresos alrededor del cuerpo, como los números
+   de la esfera de un reloj (p.ej. Voices: 4 6 8 12 / Unison: 1 2 3 4).
+   Interacción igual a los demás knobs de selección: click avanza al
+   siguiente valor, arrastrar verticalmente salta varios pasos. */
+function makeDialKnob(label, opts_list, initial, onChange){
+  const outer=el('div','dial-knob-outer');
+  const wrap=el('div','dial-knob-wrap');
+  const knob=el('div','dial-knob');
+  const ind=el('div','dial-knob-indicator'); knob.appendChild(ind);
+  const ticksWrap=el('div','dial-knob-ticks');
+  const n=opts_list.length;
+  const sweep=200, tickRadius=17; // grados de barrido total y radio (px) donde se imprimen los numeros
+  const tickEls=opts_list.map((o,i)=>{
+    const angleDeg = n>1 ? -sweep/2+(i/(n-1))*sweep : 0;
+    const rad = angleDeg*Math.PI/180;
+    const x=Math.sin(rad)*tickRadius, y=-Math.cos(rad)*tickRadius;
+    const t=el('div','dial-knob-tick', String(o.label!==undefined?o.label:o.value));
+    t.style.left=`calc(50% + ${x}px)`; t.style.top=`calc(50% + ${y}px)`;
+    ticksWrap.appendChild(t);
+    return t;
+  });
+  wrap.appendChild(ticksWrap); wrap.appendChild(knob);
+  outer.appendChild(wrap);
+  if(label) outer.appendChild(el('div','knob-label',label));
+  let idx=Math.max(0, opts_list.findIndex(o=>o.value===initial));
+  function render(){
+    const angleDeg = n>1 ? -sweep/2+(idx/(n-1))*sweep : 0;
+    ind.style.transform=`rotate(${angleDeg}deg)`;
+    tickEls.forEach((t,i)=>t.classList.toggle('active', i===idx));
+  }
+  render();
+  function setIdx(newIdx, fire){
+    newIdx=Math.max(0,Math.min(n-1,newIdx));
+    if(newIdx!==idx){ idx=newIdx; render(); if(fire!==false) onChange(opts_list[idx].value); }
+  }
+  let dragging=false, startY=0, startIdx=0;
+  knob.addEventListener('click', e=>{
+    if(dragging) return;
+    if(learnModeOn){ e.preventDefault(); e.stopPropagation(); armMidiTarget(outer, midiApply, label); return; }
+    setIdx((idx+1)%n);
+  });
+  knob.addEventListener('pointerdown', e=>{
+    if(learnModeOn) return;
+    dragging=false; startY=e.clientY; startIdx=idx; knob.setPointerCapture(e.pointerId);
+  });
+  knob.addEventListener('pointermove', e=>{
+    if(e.buttons!==1) return;
+    const dy=startY-e.clientY;
+    if(Math.abs(dy)>10) dragging=true;
+    if(!dragging) return;
+    const steps=Math.round(dy/22);
+    setIdx(startIdx+steps);
+  });
+  knob.addEventListener('pointerup', ()=>{ setTimeout(()=>dragging=false,0); });
+  function midiApply(v127){
+    const newIdx=Math.min(n-1, Math.floor((v127/128)*n));
+    setIdx(newIdx);
+  }
+  outer.setValue=(val)=>{ const i=opts_list.findIndex(o=>o.value===val); if(i>-1) setIdx(i, false); };
+  return outer;
+}
 function makeMiniSelect(label, opts_list, initial, onChange){
   const wrap=el('div','col');
   const sel=document.createElement('select'); sel.className='mini-select';
@@ -4683,6 +4775,7 @@ function boxedPwr(title, pwrOn, onPwr, ...children){
 
 /* ======================= CONTROLLERS ======================= */
 const secControllers=document.getElementById('sec-controllers-b');
+let voicesDialWidget=null, modeSwitchWidget=null, unisonDialWidget=null;
 function buildControllersSection(){
   secControllers.innerHTML='';
   const tuneKnob=makeKnob({min:-12,max:12,value:state.tune,step:1,label:'TUNE',format:v=>v+'st', onChange:v=>{state.tune=v; updateLiveAllOsc();}});
@@ -4698,10 +4791,9 @@ function buildControllersSection(){
   const topRow=el('div','row'); topRow.appendChild(tuningBox); topRow.appendChild(swBox);
   secControllers.appendChild(topRow);
 
-  const modeSelectTop=document.getElementById('modeSelect-b');
-  if(modeSelectTop) modeSelectTop.value=state.mode;
-  const unisonSelectTop=document.getElementById('unisonSelect-b');
-  if(unisonSelectTop) unisonSelectTop.value=state.unison;
+  if(voicesDialWidget && voicesDialWidget.setValue) voicesDialWidget.setValue(MAX_VOICES);
+  if(modeSwitchWidget && modeSwitchWidget.setValue) modeSwitchWidget.setValue(state.mode);
+  if(unisonDialWidget && unisonDialWidget.setValue) unisonDialWidget.setValue(state.unison);
 }
 buildControllersSection();
 
@@ -5317,43 +5409,51 @@ let octaveShift=0;
 function baseNote(){ return BASE_START_NOTE + octaveShift*12; }
 const whiteOffsets=[0,2,4,5,7,9,11];
 const keyEls={};
+const whiteWidth=26, blackWidth=16;
+/* Cuántas teclas blancas hacen falta para llenar TODO el ancho visible del
+   teclado, sin dejar franja negra vacía al final. Antes se dibujaba un
+   número fijo de octavas + 1 tecla "extra", que alcanzaba en algunos
+   anchos de panel pero dejaba espacio sobrante en otros (a veces falta
+   una tecla, a veces dos, según el ancho real disponible). Ahora se mide
+   el ancho real del contenedor y se generan las teclas necesarias,
+   cualquiera sea ese ancho. */
+function whiteKeysNeeded(){
+  const minWhiteKeys = NUM_OCTAVES*7+1; // mínimo razonable si aún no hay ancho medible
+  const w = keysDiv.clientWidth || keysDiv.getBoundingClientRect().width;
+  if(!w) return minWhiteKeys;
+  return Math.max(minWhiteKeys, Math.ceil(w/whiteWidth));
+}
 function buildKeyboard(){
   const START_NOTE=baseNote();
   keysDiv.innerHTML=''; octLabelsDiv.innerHTML=''; for(const k in keyEls) delete keyEls[k];
-  for(let o=0;o<NUM_OCTAVES;o++){
-    for(let i=0;i<7;i++){
-      const midi=START_NOTE+o*12+whiteOffsets[i];
-      const wk=el('div','white-key');
-      keysDiv.appendChild(wk);
-      keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(wk);
-      attachKey(wk, midi);
-    }
+  const totalWhiteKeys=whiteKeysNeeded();
+  for(let i=0;i<totalWhiteKeys;i++){
+    const o=Math.floor(i/7), pos=i%7;
+    const midi=START_NOTE+o*12+whiteOffsets[pos];
+    const wk=el('div','white-key');
+    keysDiv.appendChild(wk);
+    keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(wk);
+    attachKey(wk, midi);
   }
-  // tecla extra: el Do de la octava siguiente, para no dejar espacio vacío al final
-  const extraMidi=START_NOTE+NUM_OCTAVES*12;
-  const extraKey=el('div','white-key');
-  keysDiv.appendChild(extraKey);
-  keyEls[extraMidi]=keyEls[extraMidi]||[]; keyEls[extraMidi].push(extraKey);
-  attachKey(extraKey, extraMidi);
-  const whiteWidth=26, blackWidth=16;
-  for(let o=0;o<NUM_OCTAVES;o++){
-    const blackSemis=[1,3,6,8,10]; const posInOctave=[0,1,3,4,5];
+  const blackSemis=[1,3,6,8,10]; const posInOctave=[0,1,3,4,5];
+  const totalOctaves=Math.ceil(totalWhiteKeys/7);
+  for(let o=0;o<totalOctaves;o++){
     blackSemis.forEach((semi,bi)=>{
+      const whiteIndex=o*7+posInOctave[bi];
+      if(whiteIndex+1>=totalWhiteKeys) return; // no hay tecla blanca a la derecha: esta negra no entra
       const midi=START_NOTE+o*12+semi;
       const bk=el('div','black-key');
-      const whiteIndex=o*7+posInOctave[bi];
       bk.style.left=((whiteIndex+1)*whiteWidth-blackWidth/2)+'px';
       keysDiv.appendChild(bk);
       keyEls[midi]=keyEls[midi]||[]; keyEls[midi].push(bk);
       attachKey(bk, midi);
     });
-    const lbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+o));
-    lbl.style.left=(o*7*whiteWidth+whiteWidth/2)+'px';
-    octLabelsDiv.appendChild(lbl);
+    if(o*7<totalWhiteKeys){
+      const lbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+o));
+      lbl.style.left=(o*7*whiteWidth+whiteWidth/2)+'px';
+      octLabelsDiv.appendChild(lbl);
+    }
   }
-  const extraLbl=el('span','', 'C'+(Math.floor(START_NOTE/12)-1+NUM_OCTAVES));
-  extraLbl.style.left=(NUM_OCTAVES*7*whiteWidth+whiteWidth/2)+'px';
-  octLabelsDiv.appendChild(extraLbl);
 }
 const activePointerNotes=new Map(); // pointerId -> midi (para soltar notas de forma robusta)
 function attachKey(elx, midi){
@@ -5375,6 +5475,20 @@ function attachKey(elx, midi){
 }
 function highlightKey(midi, on){ (keyEls[midi]||[]).forEach(e=>e.classList.toggle('active',on)); }
 buildKeyboard();
+/* si cambia el ancho disponible del teclado (resize de ventana, cambio de
+   layout, panel que recién se hace visible) se recalculan las teclas para
+   seguir sin dejar espacio negro vacío. */
+if(window.ResizeObserver){
+  let lastKeysWidth=keysDiv.clientWidth;
+  let resizeRebuildTimer=null;
+  new ResizeObserver(()=>{
+    const w=keysDiv.clientWidth;
+    if(w===lastKeysWidth) return;
+    lastKeysWidth=w;
+    clearTimeout(resizeRebuildTimer);
+    resizeRebuildTimer=setTimeout(buildKeyboard, 120);
+  }).observe(keysDiv);
+}
 
 /* Botones para desplazar el rango de octavas del teclado */
 function buildOctShiftButtons(){
@@ -5398,19 +5512,6 @@ holdBtn.addEventListener('click', ()=>{
   if(!holdOn){
     sustainedNotes.forEach(m=>noteOff(m));
     sustainedNotes.clear();
-  }
-});
-
-/* 1ST: con el ARP encendido, alinea el ataque del primer golpe de tecla
-   (el que arranca el patrón del arpegio) con el primer beat (step 0) de la
-   página que está sonando en PULSE-9. */
-const arpDownbeatBtn=document.getElementById('arpDownbeatBtn-b');
-arpDownbeatBtn.addEventListener('click', ()=>{
-  arpDownbeatSyncOn=!arpDownbeatSyncOn;
-  arpDownbeatBtn.classList.toggle('active', arpDownbeatSyncOn);
-  if(!arpDownbeatSyncOn){
-    pendingKeySync.forEach((tid,midi)=>{ clearTimeout(tid); highlightKey(midi,false); });
-    pendingKeySync.clear();
   }
 });
 
@@ -5546,16 +5647,17 @@ initMidi();
     }
   });
 
-  const voicesSelect=document.getElementById('voicesSelect-b');
-  voicesSelect.addEventListener('change', ()=>{ MAX_VOICES=parseInt(voicesSelect.value); });
+  const voicesSlot=document.getElementById('voicesSlot-b');
+  voicesDialWidget=makeDialKnob('VOICES', [{value:4,label:'4'},{value:6,label:'6'},{value:8,label:'8'},{value:12,label:'12'}], MAX_VOICES, v=>{ MAX_VOICES=v; });
+  voicesSlot.appendChild(voicesDialWidget);
 
-  const modeSelect=document.getElementById('modeSelect-b');
-  modeSelect.value=state.mode;
-  modeSelect.addEventListener('change', ()=>{ state.mode=modeSelect.value; });
+  const modeSlot=document.getElementById('modeSlot-b');
+  modeSwitchWidget=makeSelector('MODE', [{value:'mono',label:'MONO'},{value:'uni',label:'UNI'},{value:'poly',label:'POLY'}], state.mode, v=>{ state.mode=v; }, true);
+  modeSlot.appendChild(modeSwitchWidget);
 
-  const unisonSelect=document.getElementById('unisonSelect-b');
-  unisonSelect.value=state.unison;
-  unisonSelect.addEventListener('change', ()=>{ state.unison=+unisonSelect.value; });
+  const unisonSlot=document.getElementById('unisonSlot-b');
+  unisonDialWidget=makeDialKnob('UNISON', [{value:1,label:'1'},{value:2,label:'2'},{value:3,label:'3'},{value:4,label:'4'}], state.unison, v=>{ state.unison=v; });
+  unisonSlot.appendChild(unisonDialWidget);
 })();
 
 /* ======================= PRESETS ======================= */
