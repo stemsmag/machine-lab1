@@ -33,6 +33,49 @@
   }
   h1{font-size:9px; letter-spacing:2px; color:var(--text-faint); font-weight:500; text-transform:uppercase; margin:0;}
 
+  /* ===== Pantalla de inicio / disclaimer (cortina) ===== */
+  .splash-overlay{
+    position:fixed; inset:0; z-index:2000; background:var(--bg);
+    display:flex; align-items:center; justify-content:center; padding:24px;
+    overflow-y:auto;
+  }
+  .splash-card{
+    width:min(600px,100%); background:var(--frame-bg); border:1px solid var(--border-soft); border-radius:18px;
+    padding:30px 28px 22px; box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.03);
+    margin:auto;
+  }
+  .splash-brand{font-weight:800; font-size:24px; letter-spacing:2px; color:#f4f6fa; margin-bottom:2px;}
+  .splash-brand .w{color:var(--accent);}
+  .splash-brand .tag{margin-left:6px; font-size:11px; letter-spacing:1.5px; color:var(--text-faint); font-weight:600; vertical-align:middle;}
+  .splash-tag{font-size:9.5px; letter-spacing:3px; color:var(--text-faint); text-transform:uppercase; font-weight:600; margin-bottom:16px;}
+  .splash-badge{
+    display:inline-block; font-size:9.5px; letter-spacing:1.5px; text-transform:uppercase; font-weight:700;
+    color:#e0a23e; border:1px solid #e0a23e; border-radius:5px; padding:3px 8px; margin-bottom:16px;
+  }
+  .splash-body p{font-size:12.5px; line-height:1.65; color:var(--text-dim); margin:0 0 12px;}
+  .splash-body strong{color:var(--text); font-weight:700;}
+  .splash-divider{border:none; border-top:1px solid var(--border-soft); margin:16px 0;}
+  .splash-meta{display:flex; flex-direction:column; gap:9px; margin-bottom:6px;}
+  .splash-meta-row{display:flex; gap:9px; align-items:flex-start;}
+  .splash-meta-icon{flex:0 0 auto; width:16px; height:16px; margin-top:1px; color:var(--accent); opacity:.85;}
+  .splash-meta p{font-size:11px; line-height:1.55; color:var(--text-faint); margin:0;}
+  .splash-meta strong{color:var(--text-dim); font-weight:700;}
+  .splash-manual-link{color:var(--accent); text-decoration:none; font-weight:700; border-bottom:1px solid var(--accent-soft);}
+  .splash-manual-link:hover{border-bottom-color:var(--accent);}
+  .splash-actions{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:20px; flex-wrap:wrap;}
+  .splash-remember{display:flex; align-items:center; gap:7px; font-size:10.5px; color:var(--text-faint); letter-spacing:.3px; cursor:pointer; user-select:none;}
+  .splash-remember input{accent-color:var(--accent); width:13px; height:13px; cursor:pointer;}
+  .splash-accept-btn{
+    background:var(--accent-soft); border:1px solid var(--accent); color:var(--accent); border-radius:8px;
+    padding:10px 22px; font-size:12px; font-weight:700; letter-spacing:.5px; cursor:pointer;
+  }
+  .splash-accept-btn:hover{background:var(--accent); color:#1a0f04;}
+  @media (max-width:560px){
+    .splash-card{padding:22px 18px 18px;}
+    .splash-actions{flex-direction:column; align-items:stretch;}
+    .splash-accept-btn{width:100%;}
+  }
+
   .frame{
     width:min(1344px,100%); background:var(--frame-bg); border-radius:18px; padding:10px;
     box-shadow:0 30px 80px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.03);
@@ -56,6 +99,8 @@
 
   /* ===== Marca en el Master Mixer (movida desde los topbars de los Tetra) ===== */
   .mixer-brand{display:flex; flex-direction:column; align-items:flex-start; gap:2px; margin-right:4px;}
+  .support-link{font-size:8.5px; letter-spacing:.5px; color:var(--text-faint); text-decoration:none; margin-top:1px;}
+  .support-link:hover{color:var(--accent);}
   .mixer-brand .brand{font-size:17px;}
   .mixer-brand .subtitle{font-size:8.5px; letter-spacing:2.5px;}
 
@@ -293,6 +338,13 @@
   }
   .pwr-icon.on{border-color:var(--green); color:var(--green); box-shadow:0 0 6px var(--green-glow);}
   .pwr-icon.off-red{border-color:var(--red); color:var(--red);}
+
+  /* Gráfico ADSR: mini-visualización de las envolventes (amp/filtro) */
+  .env-graph{width:100%; max-width:220px; height:38px; display:block; margin-top:1px;}
+  .env-graph .env-baseline{stroke:var(--border-soft); stroke-width:1;}
+  .env-graph .env-fill{fill:rgba(239,140,66,.16);}
+  .env-graph .env-line{fill:none; stroke:var(--accent); stroke-width:1.6; stroke-linejoin:round; stroke-linecap:round;
+    filter:drop-shadow(0 0 2px var(--accent-glow));}
 
   /* Knob */
   .knob-wrap{display:flex; flex-direction:column; align-items:center; gap:3px; user-select:none; position:relative; cursor:pointer;}
@@ -534,9 +586,9 @@
   .seq-top .mini-select{flex:0 0 auto;}
   .seq-body{display:flex; gap:14px; align-items:flex-start; width:100%; flex-wrap:wrap;}
   .seq-grid-wrap{flex:1; min-width:0; width:100%;}
-  .seq-numbers{display:grid; grid-template-columns:repeat(32,minmax(0,1fr)); gap:3px; margin-bottom:4px;}
+  .seq-numbers{display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:3px; margin-bottom:4px;}
   .seq-numbers span{font-size:8px; color:var(--text-faint); text-align:center;}
-  .seq-steps{display:grid; grid-template-columns:repeat(32,minmax(0,1fr)); gap:3px;}
+  .seq-steps{display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:3px;}
   .seq-step:nth-child(4n+1){border-left:2px solid rgba(255,255,255,0.12);}
   .seq-step{
     aspect-ratio:1; max-height:34px; border-radius:6px; background:#191b21; border:1px solid #000;
@@ -548,7 +600,7 @@
   .seq-step.accent{background:#20374a; border-color:var(--blue); color:var(--text);}
   .seq-step.tie{background:#3a3420; border-color:var(--yellow); color:var(--yellow);}
   .seq-step.current{outline:2px solid var(--green); outline-offset:1px;}
-  .seq-dots{display:grid; grid-template-columns:repeat(32,minmax(0,1fr)); gap:3px; margin-top:4px;}
+  .seq-dots{display:grid; grid-template-columns:repeat(16,minmax(0,1fr)); gap:3px; margin-top:4px;}
   .seq-dots span{width:5px; height:5px; border-radius:50%; background:#2c2f38; justify-self:center;}
   .seq-dots span.active{background:var(--accent);}
   .seq-dots span.accent{background:var(--blue);}
@@ -682,7 +734,7 @@
   .drum-stage{
     width:100%;max-width:1360px;margin:0 auto;padding:24px 18px 30px;
     --panel2:#1f222a; --panel-raised:#24272f; --line:#2c2f38; --muted:#848994;
-    --amber:#ffb454; --teal:#5eead4; --teal-dim:#2c5f57; --red:#ff6b5c;
+    --amber:#ffb454; --teal:#5eead4; --teal-dim:#2c5f57; --red:#ff6b5c; --violet:#c9a6ff;
   }
   .drum-panel{
     background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:11px;
@@ -690,9 +742,12 @@
     position:relative;
   }
   .drum-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px;}
-  .drum-brand h2{font-size:15px;letter-spacing:3px;margin:0;font-weight:700;
-    background:linear-gradient(180deg,#fff,#b9b6ac);-webkit-background-clip:text;background-clip:text;color:transparent;}
-  .drum-brand h2 .tag{margin-left:4px;}
+  .drum-brand h2{font-size:19px;letter-spacing:3px;margin:0;font-weight:800;color:#f4f6fa;
+    text-shadow:0 0 10px rgba(94,234,212,.2);}
+  .drum-brand h2 .num{color:var(--teal);text-shadow:0 0 10px var(--teal),0 0 22px rgba(94,234,212,.55);}
+  .drum-brand h2 .tag{margin-left:7px;color:#04211d;font-weight:700;font-size:9px;letter-spacing:1.2px;
+    text-shadow:none;text-transform:uppercase;font-style:italic;vertical-align:middle;
+    background:var(--teal);padding:3px 6px 2px;border-radius:3px;box-shadow:0 0 8px rgba(94,234,212,.45);}
   .drum-brand .sub{font-size:8.5px;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;}
   .drum-transport{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
   .transport-group{display:flex;flex-direction:column;align-items:center;gap:3px;}
@@ -708,64 +763,77 @@
   .drum-btn{padding:0 12px;height:30px;border-radius:6px;background:var(--panel-raised);border:1px solid var(--line);
     color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:9.5px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;}
   .drum-btn:hover{border-color:var(--teal);color:var(--text);}
-  .perf-btn{user-select:none;-webkit-user-select:none;touch-action:none;}
+  .perf-btn{user-select:none;-webkit-user-select:none;touch-action:none;
+    height:40px;padding:0 20px;font-size:11px;letter-spacing:1.5px;border-color:var(--violet);color:var(--violet);}
+  .perf-btn:hover{background:rgba(201,166,255,.14);color:#fff;border-color:var(--violet);}
   .perf-btn.active{background:var(--amber);border-color:var(--amber);color:#171205;box-shadow:0 0 10px rgba(255,180,84,.5);}
   .perf-btn.armed{border-color:var(--red);color:var(--red);}
+  #drum-clear{height:40px;padding:0 20px;font-size:11px;letter-spacing:1.5px;}
+  #drum-break.active{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 10px rgba(255,90,80,.5);}
+  #drum-retrigger.active{background:var(--teal);border-color:var(--teal);color:#04211d;box-shadow:0 0 10px rgba(94,234,212,.5);}
 
-  .page-nav{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap;}
+  /* ---- área de performance: roll/break/retrigger/fill/clear + las
+     perillas de humanización (swing, shuffle, micro-timing), reubicadas
+     lejos del transporte principal para que sean fáciles de tocar en vivo. ---- */
+  .drum-perf-bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:2px 0 14px;padding:10px 14px;
+    background:var(--panel-raised);border:1px solid var(--line);border-radius:10px;}
+  .perf-group{display:flex;align-items:center;gap:8px;}
+  .fill-bars-group{display:flex;align-items:center;gap:3px;}
+  .fill-bar-btn{width:26px;height:26px;border-radius:6px;background:var(--panel-raised);border:1px solid var(--line);
+    color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;cursor:pointer;}
+  .fill-bar-btn:hover{border-color:var(--teal);color:var(--text);}
+  .fill-bar-btn.active{background:var(--amber);border-color:var(--amber);color:#171205;}
+
+  .page-nav{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
   .page-nav .transport-label{margin-right:2px;}
-  .page-nav-pages{display:flex;align-items:center;gap:3px;overflow-x:auto;max-width:100%;padding:3px 2px 8px;}
-  .page-nav-pages::-webkit-scrollbar{height:6px;}
-  .page-nav-pages::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px;}
-  .page-pill{position:relative;flex:0 0 auto;}
+  /* ---- botonera estilo "launcher": 8 pads fijos, apagados/dim por defecto,
+     se "encienden" (borde+glow teal) en cuanto tienen contenido cargado, y
+     el pad activo se resalta en ámbar. ---- */
+  .page-nav-pages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;max-width:620px;}
+  .page-pill{position:relative;}
   .page-btn{
-    width:26px;height:26px;border-radius:6px;background:var(--panel-raised);border:1px solid var(--line);
-    color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;cursor:pointer;
+    width:100%;aspect-ratio:1/1;min-width:56px;min-height:56px;border-radius:12px;
+    background:var(--panel-raised);border:1px solid var(--line);
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05);
+    color:var(--text-faint);font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;opacity:.4;
+    transition:opacity .15s ease, box-shadow .15s ease, border-color .15s ease;
   }
-  .page-btn:hover{border-color:var(--teal);color:var(--text);}
-  .page-btn.active{background:var(--amber);border-color:var(--amber);color:#171205;box-shadow:0 0 8px rgba(255,180,84,.4);}
-  .page-btn.page-off{opacity:.4;border-style:dashed;}
-  .page-btn.page-off.active{opacity:.6;}
-  .page-insert-btn{
-    flex:0 0 auto;width:14px;height:26px;display:flex;align-items:center;justify-content:center;
-    color:var(--muted);background:transparent;border:none;cursor:pointer;font-size:13px;opacity:.5;padding:0;
-  }
-  .page-insert-btn:hover{opacity:1;color:var(--teal);}
-  .page-del-badge{
-    position:absolute;top:-7px;right:-7px;width:15px;height:15px;border-radius:50%;
-    background:var(--red);color:#2a0704;border:1px solid #1a0503;font-size:9px;line-height:13px;
-    cursor:pointer;text-align:center;font-weight:700;user-select:none;
-  }
-  .page-del-badge:hover{filter:brightness(1.1);}
-  .page-del-badge.armed{background:#fff;color:var(--red);box-shadow:0 0 0 2px var(--red);animation:pageDelPulse .6s infinite;}
-  @keyframes pageDelPulse{0%,100%{opacity:1;}50%{opacity:.45;}}
+  .page-btn:hover{border-color:var(--teal);color:var(--text);opacity:.75;}
+  .page-btn.has-content{opacity:1;border-color:var(--teal);color:var(--text);
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05),0 0 10px rgba(94,234,212,.35);}
+  .page-btn.active{background:var(--amber);border-color:var(--amber);color:#171205;opacity:1;
+    box-shadow:inset 0 -4px 0 rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.25),0 0 16px rgba(255,180,84,.6);}
+  .page-btn.page-off{border-style:dashed;}
+  .page-btn.page-off.active{opacity:.7;}
   .page-nav-actions{display:flex;align-items:center;gap:6px;}
   .page-nav-actions .drum-btn{height:26px;padding:0 8px;font-size:8.5px;}
   .page-nav-actions .drum-btn.active{background:var(--amber);border-color:var(--amber);color:#171205;}
+  @media (max-width:900px){ .page-nav-pages{grid-template-columns:repeat(4,minmax(0,1fr));max-width:280px;} }
 
   .drum-grid{display:flex;flex-direction:column;gap:4px;}
-  .drum-track{display:grid;grid-template-columns:120px 200px 52px 1fr;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,0.03);}
+  .drum-track{display:grid;grid-template-columns:120px 240px 52px 1fr;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.03);}
   .track-name{font-size:10.5px;letter-spacing:1px;color:var(--text);font-weight:600;white-space:nowrap;}
   .track-name .dot{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:7px;position:relative;top:-1px;}
   .track-mini-knobs{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:8px;}
-  .mini-knob-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;}
-  .mini-knob{width:20px;height:20px;border-radius:50%;position:relative;cursor:ns-resize;touch-action:none;
+  .mini-knob-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;}
+  .mini-knob{width:32px;height:32px;border-radius:50%;position:relative;cursor:ns-resize;touch-action:none;
     background:radial-gradient(circle at 35% 30%,#34383f,#17181c 70%);border:1px solid var(--line);}
-  .mini-knob .indicator{position:absolute;left:50%;top:3px;width:2px;height:7px;background:var(--teal);transform-origin:50% 100%;border-radius:2px;}
-  .mini-knob-label{font-size:6.5px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;}
+  .mini-knob .indicator{position:absolute;left:50%;top:5px;width:3px;height:11px;background:var(--teal);transform-origin:50% 100%;border-radius:2px;}
+  .mini-knob-label{font-size:8px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase;}
   .track-mutesolo{display:flex;gap:4px;}
   .ms-btn{width:22px;height:22px;border-radius:4px;background:var(--panel-raised);border:1px solid var(--line);color:var(--muted);
     font-family:'JetBrains Mono',monospace;font-size:8.5px;cursor:pointer;}
   .ms-btn.mute.active{background:var(--red);border-color:var(--red);color:#1a0503;}
   .ms-btn.solo.active{background:var(--amber);border-color:var(--amber);color:#171205;}
-  .steps-row{display:flex;gap:2px;}
-  .step-btn{flex:1;aspect-ratio:1/1;max-width:26px;border-radius:4px;background:var(--panel-raised);border:1px solid var(--line);cursor:pointer;padding:0;}
+  .steps-row{display:flex;gap:4px;}
+  .step-btn{flex:1;aspect-ratio:1/1;max-width:44px;border-radius:5px;background:var(--panel-raised);border:1px solid var(--line);cursor:pointer;padding:0;}
   .step-btn:nth-child(4n+1){border-left:2px solid rgba(255,255,255,0.1);}
   .step-btn.on{background:var(--teal-dim);border-color:var(--teal);}
   .step-btn.playhead{box-shadow:0 0 0 2px var(--amber) inset;}
   .step-btn.on.playhead{background:var(--teal);}
   @media (max-width:900px){
-    .drum-track{grid-template-columns:78px 150px 40px 1fr;}
+    .drum-track{grid-template-columns:78px 175px 40px 1fr;}
     .track-name{font-size:8.5px;}
     .track-mini-knobs{gap:4px; flex-wrap:wrap;}
   }
@@ -788,11 +856,45 @@
 </head>
 <body>
 
+<div class="splash-overlay" id="splash-overlay">
+  <div class="splash-card">
+    <div class="splash-brand">TETRA<span class="w">WAVE</span><span class="tag">//STEMSMAG</span></div>
+    <div class="splash-tag">Poly Synthesizer &middot; Drum Machine &middot; Sequencer</div>
+    <div class="splash-badge">Herramienta educativa / experimental</div>
+    <div class="splash-body">
+      <p>Bienvenido a <strong>TetraWave</strong>, de StemsMag. Es un instrumento pensado para acercarte a la síntesis de audio: usalo como inspiración, como herramienta de creación, o simplemente para entender cómo se arma un sonido desde cero, perilla por perilla. Nuestra única meta es que pases un buen rato explorando — y si armas algo que te gusta, <strong>no te olvides de guardarlo</strong> antes de cerrar la página.</p>
+      <p>Tus opiniones y aportes son bienvenidos: nos ayudan a seguir creciendo y a traerte herramientas cada vez mejores, como esta.</p>
+      <p>TetraWave es un proyecto experimental construido enteramente sobre la <strong>Web Audio API</strong> del navegador: dos sintetizadores (TETRA 1 y TETRA 2) y una caja de ritmos (PULSE-9) arman en vivo sus propias cadenas de osciladores, filtros y efectos, sincronizadas sobre un mismo reloj de audio. Todo el procesamiento corre en tu navegador, así que el rendimiento puede variar según tu equipo.</p>
+      <p>No es un producto de estudio ni reemplaza un DAW profesional: no exporta multipista ni tiene automatización avanzada. Es, ante todo, una herramienta de aprendizaje y experimentación.</p>
+    </div>
+    <hr class="splash-divider">
+    <div class="splash-meta">
+      <div class="splash-meta-row">
+        <svg class="splash-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><circle cx="12" cy="16.2" r=".6" fill="currentColor" stroke="none"/></svg>
+        <p><strong>Licencia:</strong> &copy; 2026 StemsMag. TetraWave se distribuye bajo licencia <strong>Creative Commons BY-NC 4.0</strong> (Atribución &mdash; No Comercial): podés usarlo, compartirlo y adaptarlo libremente para fines no comerciales, siempre citando la fuente.</p>
+      </div>
+      <div class="splash-meta-row">
+        <svg class="splash-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <p><strong>Privacidad y publicidad:</strong> por ahora no recolectamos datos personales ni usamos cookies de seguimiento; solo métricas agregadas y anónimas de uso. Más adelante podríamos sumar publicidad no invasiva para sostener el proyecto — si eso pasa, esta sección se va a actualizar con el detalle correspondiente.</p>
+      </div>
+      <div class="splash-meta-row">
+        <svg class="splash-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <p><strong>Notas técnicas y manual:</strong> especificaciones completas, arquitectura del motor de audio y guía de uso de cada módulo en <a class="splash-manual-link" href="tetrawave-manual.html" target="_blank" rel="noopener">el manual de TetraWave &rarr;</a></p>
+      </div>
+    </div>
+    <div class="splash-actions">
+      <label class="splash-remember"><input type="checkbox" id="splash-remember-check"> No volver a mostrar esta pantalla</label>
+      <button class="splash-accept-btn" id="btn-splash-accept" type="button">Entendido, empezar a crear</button>
+    </div>
+  </div>
+</div>
+
 <div class="mixer-rack">
   <div class="mixer-frame" id="master-mixer">
     <div class="mixer-brand">
       <div class="brand">TETRA<span class="w">WAVE</span><span class="tag">//STEMSMAG</span></div>
       <div class="subtitle">Poly Synthesizer</div>
+      <a class="support-link" href="tetrawave-manual.html#apoyar" target="_blank" rel="noopener">☕ Apoyá el proyecto</a>
     </div>
     <div class="mixer-sep"></div>
     <span class="mixer-title">Master Mixer</span>
@@ -1130,7 +1232,7 @@
 <div class="drum-panel" id="drum-app">
   <div class="drum-header">
     <div class="drum-brand">
-      <h2>PULSE-9<span class="tag">//STEMSMAG</span></h2>
+      <h2>PULSE<span class="num">-9</span><span class="tag">//STEMSMAG</span></h2>
       <div class="sub">synthesized rhythm engine — nueve voces, sin muestras</div>
     </div>
     <div class="drum-transport">
@@ -1151,12 +1253,6 @@
         <div class="mini-knob-wrap"><div class="mini-knob" id="knob-drum-decay" tabindex="0"><div class="indicator"></div></div></div>
         <div class="transport-label" id="val-drum-decay">Decay 100%</div>
       </div>
-      <div class="transport-group">
-        <div class="mini-knob-wrap"><div class="mini-knob" id="knob-swing" tabindex="0"><div class="indicator"></div></div></div>
-        <div class="transport-label" id="val-swing">Swing 0%</div>
-      </div>
-      <button class="drum-btn perf-btn" id="drum-roll" type="button" title="Mantené presionado: roll/stutter de todo el patrón">Roll</button>
-      <button class="drum-btn perf-btn" id="drum-fill" type="button" title="Mantené y soltá: inserta un fill de 1 compás">Fill In</button>
       <div class="preset-nav">
         <div class="preset-arrow" id="drumPresetPrev">‹</div>
         <button class="drum-btn" id="drum-preset-btn" type="button" title="Cargar un preset de patrón en la página actual">Presets</button>
@@ -1166,6 +1262,36 @@
         <option value="" disabled selected>Presets</option>
       </select>
       <button class="drum-btn" id="drum-clear" type="button">Clear</button>
+    </div>
+  </div>
+
+  <div class="drum-perf-bar" id="drum-perf-bar">
+    <div class="perf-group">
+      <button class="drum-btn perf-btn" id="drum-roll" type="button" title="Mantené presionado: roll/stutter de todo el patrón">Roll</button>
+      <button class="drum-btn perf-btn" id="drum-break" type="button" title="Mantené presionado: silencia bombo/caja/clap/tom y deja sonando solo hats y percusión (breakdown)">Break</button>
+      <button class="drum-btn perf-btn" id="drum-retrigger" type="button" title="Mantené presionado: repite el paso actual a velocidad creciente (build-up)">Retrigger</button>
+    </div>
+    <div class="perf-group">
+      <button class="drum-btn perf-btn" id="drum-fill" type="button" title="Mantené y soltá: inserta un fill de N compases">Fill In</button>
+      <div class="fill-bars-group" id="fill-bars-group">
+        <button class="fill-bar-btn" type="button" data-bars="2">2</button>
+        <button class="fill-bar-btn" type="button" data-bars="4">4</button>
+        <button class="fill-bar-btn" type="button" data-bars="8">8</button>
+      </div>
+    </div>
+    <div class="perf-group">
+      <div class="transport-group">
+        <div class="mini-knob-wrap"><div class="mini-knob" id="knob-swing" tabindex="0"><div class="indicator"></div></div></div>
+        <div class="transport-label" id="val-swing">Swing 0%</div>
+      </div>
+      <div class="transport-group">
+        <div class="mini-knob-wrap"><div class="mini-knob" id="knob-shuffle" tabindex="0"><div class="indicator"></div></div></div>
+        <div class="transport-label" id="val-shuffle">Shuffle 0%</div>
+      </div>
+      <div class="transport-group">
+        <div class="mini-knob-wrap"><div class="mini-knob" id="knob-microtiming" tabindex="0"><div class="indicator"></div></div></div>
+        <div class="transport-label" id="val-microtiming">Nudge 0%</div>
+      </div>
     </div>
   </div>
 
@@ -1179,12 +1305,10 @@
     </div>
   </div>
   <div class="page-nav" id="page-nav">
-    <span class="transport-label">Page</span>
+    <span class="transport-label">Pages</span>
     <div class="page-nav-pages" id="page-nav-pages"></div>
     <div class="page-nav-actions">
-      <button class="drum-btn" id="page-add-btn" type="button" title="Agregar página nueva al final">+ Página</button>
-      <button class="drum-btn" id="page-edit-btn" type="button" title="Activar modo edición: insertar o eliminar páginas">✎ Editar</button>
-      <button class="drum-btn" id="page-export-btn" type="button" title="Guardar todas las páginas en un archivo .json">💾 Páginas</button>
+      <button class="drum-btn" id="page-export-btn" type="button" title="Guardar las 8 páginas en un archivo .json">💾 Páginas</button>
       <button class="drum-btn" id="page-import-btn" type="button" title="Cargar páginas desde un archivo .json">📂 Páginas</button>
       <input type="file" id="page-import-input" accept="application/json" style="display:none">
     </div>
@@ -1211,17 +1335,14 @@
 (function(){
 "use strict";
 const pagesRow   = document.getElementById('page-nav-pages');
-const addBtn     = document.getElementById('page-add-btn');
-const editBtn    = document.getElementById('page-edit-btn');
 const exportBtn  = document.getElementById('page-export-btn');
 const importBtn  = document.getElementById('page-import-btn');
 const importInput= document.getElementById('page-import-input');
 
-const DEFAULT_PAGE_COUNT = 4; // igual que el comportamiento original de PULSE-9
-let pages = Array.from({length:DEFAULT_PAGE_COUNT}, ()=>({enabled:true}));
+const PAGE_COUNT = 8; // botonera fija estilo launcher: siempre 8 pads
+let pages = Array.from({length:PAGE_COUNT}, ()=>({enabled:true}));
 let current = 0;
-let editMode = false;
-const engines = {}; // name -> {append, insertAt, removeAt, onPageChange, serialize, restore}
+const engines = {}; // name -> {append, insertAt, removeAt, onPageChange, serialize, restore, hasContent}
 
 function clampIdx(i){ return Math.max(0, Math.min(pages.length-1, i)); }
 function forEachEngine(fn){ Object.keys(engines).forEach(k=>fn(engines[k], k)); }
@@ -1232,100 +1353,39 @@ function setPage(idx){
   renderNav();
 }
 
-function addPage(){
-  pages.push({enabled:true});
-  forEachEngine(e=>{ if(e.append) e.append(); });
-  setPage(pages.length-1);
-}
-
-function insertAfter(idx){
-  pages.splice(idx+1, 0, {enabled:true});
-  forEachEngine(e=>{ if(e.insertAt) e.insertAt(idx+1); });
-  setPage(idx+1);
-}
-
-function deletePage(idx){
-  if(pages.length<=1) return; // siempre debe quedar al menos una página
-  pages.splice(idx,1);
-  forEachEngine(e=>{ if(e.removeAt) e.removeAt(idx); });
-  setPage(clampIdx(idx>0 ? idx-1 : 0));
-}
-
 function toggleEnabled(idx){
   pages[idx].enabled = !pages[idx].enabled;
   renderNav();
 }
 
-/* ---- borrado seguro: primer click "arma" la página (ícono se pone rojo
-   parpadeante durante 3s); un segundo click dentro de ese lapso confirma
-   el borrado. Si no se confirma, vuelve sola al estado normal. Así se
-   evita borrar una página sin querer con un solo click accidental. ---- */
-function armDelete(idx, badgeEl){
-  if(pages.length<=1){
-    alert('No se puede eliminar: debe quedar al menos una página.');
-    return;
-  }
-  if(badgeEl.dataset.armed==='1'){
-    deletePage(idx);
-    return;
-  }
-  pagesRow.querySelectorAll('.page-del-badge.armed').forEach(b=>{
-    b.classList.remove('armed'); b.dataset.armed='0'; b.textContent='×';
-    clearTimeout(b.__timer);
+/* ---- ¿el pad "i" tiene algo cargado? Le preguntamos a cada motor
+   registrado (pulse / seqa / seqb); si cualquiera reporta contenido en esa
+   página, el pad se enciende. Motores que no implementan hasContent no
+   afectan el resultado (se ignoran). ---- */
+function pageHasContent(idx){
+  return Object.keys(engines).some(k=>{
+    const e = engines[k];
+    if(!e.hasContent) return false;
+    try{ return !!e.hasContent(idx); }catch(err){ return false; }
   });
-  badgeEl.dataset.armed='1';
-  badgeEl.classList.add('armed');
-  badgeEl.textContent='✓';
-  clearTimeout(badgeEl.__timer);
-  badgeEl.__timer = setTimeout(()=>{
-    badgeEl.dataset.armed='0'; badgeEl.classList.remove('armed'); badgeEl.textContent='×';
-  }, 3000);
 }
 
 function renderNav(){
   pagesRow.innerHTML='';
   pages.forEach((p,i)=>{
-    if(editMode && i>0){
-      const insBtn=document.createElement('button');
-      insBtn.type='button'; insBtn.className='page-insert-btn'; insBtn.textContent='+';
-      insBtn.title='Insertar página nueva aquí';
-      insBtn.addEventListener('click', (e)=>{ e.stopPropagation(); insertAfter(i-1); });
-      pagesRow.appendChild(insBtn);
-    }
     const pill=document.createElement('div');
     pill.className='page-pill';
     const btn=document.createElement('button');
     btn.type='button';
-    btn.className='page-btn'+(i===current?' active':'')+(!p.enabled?' page-off':'');
+    btn.className='page-btn'+(i===current?' active':'')+(!p.enabled?' page-off':'')+(pageHasContent(i)?' has-content':'');
     btn.textContent=String(i+1);
-    btn.title='Click: ir a esta página · Doble click: activar/desactivar en la reproducción';
+    btn.title='Click: ir a este pad · Doble click: activar/desactivar en la reproducción';
     btn.addEventListener('click', ()=>setPage(i));
     btn.addEventListener('dblclick', (e)=>{ e.preventDefault(); toggleEnabled(i); });
     pill.appendChild(btn);
-    if(editMode){
-      const badge=document.createElement('div');
-      badge.className='page-del-badge'; badge.textContent='×'; badge.dataset.armed='0';
-      badge.title='Eliminar página (tocá dos veces para confirmar)';
-      badge.addEventListener('click', (e)=>{ e.stopPropagation(); armDelete(i, badge); });
-      pill.appendChild(badge);
-    }
     pagesRow.appendChild(pill);
   });
-  if(editMode){
-    const insEnd=document.createElement('button');
-    insEnd.type='button'; insEnd.className='page-insert-btn'; insEnd.textContent='+';
-    insEnd.title='Agregar página al final';
-    insEnd.addEventListener('click', addPage);
-    pagesRow.appendChild(insEnd);
-  }
 }
-
-addBtn.addEventListener('click', addPage);
-editBtn.addEventListener('click', ()=>{
-  editMode=!editMode;
-  editBtn.classList.toggle('active', editMode);
-  renderNav();
-});
 
 exportBtn.addEventListener('click', ()=>{
   const data = {
@@ -1357,20 +1417,19 @@ importInput.addEventListener('change', (e)=>{
       alert('El archivo no tiene un formato de páginas válido.');
       importInput.value=''; return;
     }
-    const n = Math.max(1, Math.floor(data.pageCount));
-    pages = Array.from({length:n}, (_,i)=>({enabled: data.pagesEnabled ? !!data.pagesEnabled[i] : true}));
+    /* la botonera siempre tiene 8 pads: si el archivo traía otra cantidad
+       (de una versión anterior), se recorta o rellena para que encaje. */
+    const n = PAGE_COUNT;
+    const savedEnabled = data.pagesEnabled || [];
+    pages = Array.from({length:n}, (_,i)=>({enabled: i<savedEnabled.length ? !!savedEnabled[i] : true}));
     forEachEngine((e,name)=>{
       if(data.engines && data.engines[name] && e.restore) e.restore(data.engines[name]);
-      /* si el archivo no traía datos para este motor, o traía una cantidad
-         de páginas distinta, se normaliza para que todos los motores
-         terminen con exactamente n páginas. */
       if(e.count){
         let c = e.count();
         while(c < n){ e.append(); c++; }
         while(c > n){ e.removeAt(c-1); c--; }
       }
     });
-    editMode=false; editBtn.classList.remove('active');
     setPage(0);
     importInput.value='';
   };
@@ -1380,7 +1439,7 @@ importInput.addEventListener('change', (e)=>{
 window.PageManager = {
   /* cada motor (pulse / seqa / seqb) llama esto una vez que ya construyó
      su propia página inicial (página 0); PageManager lo completa con
-     páginas en blanco hasta igualar la cantidad de páginas ya existente. */
+     páginas en blanco hasta llegar a los 8 pads fijos. */
   register(name, engine){
     engines[name]=engine;
     const missing = pages.length - 1;
@@ -1390,13 +1449,14 @@ window.PageManager = {
   getPageCount(){ return pages.length; },
   getCurrentPage(){ return current; },
   isEnabled(i){ return !!(pages[i] && pages[i].enabled); },
-  insertAfterCurrent(){ insertAfter(current); },
-  setPage
+  setPage,
+  refresh: renderNav // los motores pueden pedir un repintado (p.ej. al cargar un preset) para reflejar el pad "encendido"
 };
 
 renderNav();
 })();
 </script>
+
 
 <script>
 /* =======================================================================
@@ -1778,7 +1838,21 @@ function updateMixerEQ(){
 }
 window['tetra'+INSTANCE_ID] = {
   setChannelGain(v){ state.mixerGain=v; updateMixerEQ(); },
-  setEQ(band, v){ state.eq[band]=v; updateMixerEQ(); }
+  setEQ(band, v){ state.eq[band]=v; updateMixerEQ(); },
+  /* ---- transporte maestro: PULSE-9 usa esto para arrancar/parar este
+     secuenciador junto con el suyo, todos sobre el mismo SharedClock. ---- */
+  startSeq(resetPos){
+    // si ya estaba sonando por su cuenta, lo reinicia para que quede en
+    // fase con el arranque del maestro (PULSE-9) en vez de seguir suelto.
+    if(seqState.playing) stopClock();
+    seqState.userStopped=false; seqState.playing=true; startClock(!!resetPos);
+    if(typeof syncTransportBtn==='function') syncTransportBtn();
+  },
+  stopSeq(){
+    if(!seqState.playing) return;
+    seqState.playing=false; seqState.userStopped=true; stopClock();
+    if(typeof syncTransportBtn==='function') syncTransportBtn();
+  }
 };
 
 /* ---- Pulse Width Amt: PWM real via PeriodicWave, aplicado a osciladores
@@ -2558,6 +2632,59 @@ function boxed(title, ...children){
   children.forEach(c=>wrap.appendChild(c));
   return wrap;
 }
+
+/* ======================= GRÁFICO DE ENVOLVENTE (ADSR) =======================
+   Mini-visualización SVG que se dibuja al lado de las perillas A/D/S(/R) y se
+   redibuja en vivo con cada onChange. Los segmentos de tiempo (A/D/R) se
+   reparten con raíz cuadrada para que un cambio de tiempo se note incluso en
+   rangos chicos, y el "sustain" se dibuja como una meseta de ancho fijo ya
+   que su duración real la define el intérprete (mientras mantiene la nota),
+   no un parámetro de tiempo. */
+function envGraphPoints(env, w, h){
+  const pad=3;
+  const hasRelease = env.release!=null;
+  const plateauFrac = hasRelease ? 0.28 : 0.34;
+  const timeBudget=(w-pad*2)*(1-plateauFrac);
+  const plateauW=(w-pad*2)*plateauFrac;
+  const times = hasRelease ? [env.attack, env.decay, env.release] : [env.attack, env.decay];
+  const sq = times.map(t=>Math.sqrt(Math.max(0.001,t)));
+  const totalSq = sq.reduce((a,b)=>a+b,0) || 1;
+  const segW = sq.map(s=> timeBudget*(s/totalSq));
+  const x0=pad, y0=h-pad;
+  const x1=x0+segW[0], y1=pad;
+  const sustainLevel = Math.max(0, Math.min(1, env.sustain));
+  const x2=x1+segW[1], y2=pad+(1-sustainLevel)*(h-2*pad);
+  const x3=x2+plateauW, y3=y2;
+  const pts=[[x0,y0],[x1,y1],[x2,y2],[x3,y3]];
+  if(hasRelease) pts.push([x3+segW[2], y0]);
+  return pts;
+}
+function envGraphLineD(pts){ return pts.map((p,i)=>(i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '); }
+function envGraphFillD(pts, h){
+  const pad=3;
+  return envGraphLineD(pts)+` L${pts[pts.length-1][0].toFixed(1)},${(h-pad).toFixed(1)} L${pad},${(h-pad).toFixed(1)} Z`;
+}
+function makeEnvGraph(getEnv){
+  const W=200, H=40;
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('class','env-graph');
+  svg.setAttribute('preserveAspectRatio','none');
+  const base=document.createElementNS(NS,'line');
+  base.setAttribute('x1',3); base.setAttribute('y1',H-3); base.setAttribute('x2',W-3); base.setAttribute('y2',H-3);
+  base.setAttribute('class','env-baseline');
+  const fill=document.createElementNS(NS,'path'); fill.setAttribute('class','env-fill');
+  const line=document.createElementNS(NS,'path'); line.setAttribute('class','env-line');
+  svg.appendChild(base); svg.appendChild(fill); svg.appendChild(line);
+  function update(){
+    const pts=envGraphPoints(getEnv(), W, H);
+    line.setAttribute('d', envGraphLineD(pts));
+    fill.setAttribute('d', envGraphFillD(pts, H));
+  }
+  update();
+  return {el:svg, update};
+}
 function boxedPwr(title, pwrOn, onPwr, ...children){
   const wrap=el('div','group-box');
   const head=el('div','group-box-head');
@@ -2662,18 +2789,20 @@ function buildFilterSection(){
   secFilter.appendChild(boxed(null, row1));
 
   const row4=el('div','row');
-  row4.appendChild(makeKnob({min:0,max:2,value:state.ampEnv.attack,step:0.01,label:'A',format:v=>v.toFixed(2)+'s',onChange:v=>state.ampEnv.attack=v}));
-  row4.appendChild(makeKnob({min:0.01,max:3,value:state.ampEnv.decay,step:0.01,label:'D',format:v=>v.toFixed(2)+'s',onChange:v=>state.ampEnv.decay=v}));
-  row4.appendChild(makeKnob({min:0,max:1,value:state.ampEnv.sustain,step:0.01,label:'S',onChange:v=>updateLiveAmpSustain(v)}));
-  row4.appendChild(makeKnob({min:0.02,max:3,value:state.ampEnv.release,step:0.01,label:'R',format:v=>v.toFixed(2)+'s',onChange:v=>state.ampEnv.release=v}));
-  const ampEnvBox=boxed('Envelope (amp)', row4);
+  const ampEnvGraph = makeEnvGraph(()=>state.ampEnv);
+  row4.appendChild(makeKnob({min:0,max:2,value:state.ampEnv.attack,step:0.01,label:'A',format:v=>v.toFixed(2)+'s',onChange:v=>{state.ampEnv.attack=v; ampEnvGraph.update();}}));
+  row4.appendChild(makeKnob({min:0.01,max:3,value:state.ampEnv.decay,step:0.01,label:'D',format:v=>v.toFixed(2)+'s',onChange:v=>{state.ampEnv.decay=v; ampEnvGraph.update();}}));
+  row4.appendChild(makeKnob({min:0,max:1,value:state.ampEnv.sustain,step:0.01,label:'S',onChange:v=>{updateLiveAmpSustain(v); ampEnvGraph.update();}}));
+  row4.appendChild(makeKnob({min:0.02,max:3,value:state.ampEnv.release,step:0.01,label:'R',format:v=>v.toFixed(2)+'s',onChange:v=>{state.ampEnv.release=v; ampEnvGraph.update();}}));
+  const ampEnvBox=boxed('Envelope (amp)', row4, ampEnvGraph.el);
 
   const row3=el('div','row');
-  row3.appendChild(makeKnob({min:0,max:2,value:state.filterEnv.attack,step:0.01,label:'F-A',format:v=>v.toFixed(2)+'s',onChange:v=>state.filterEnv.attack=v}));
-  row3.appendChild(makeKnob({min:0.01,max:3,value:state.filterEnv.decay,step:0.01,label:'F-D',format:v=>v.toFixed(2)+'s',onChange:v=>state.filterEnv.decay=v}));
-  row3.appendChild(makeKnob({min:0,max:1,value:state.filterEnv.sustain,step:0.01,label:'F-S',onChange:v=>state.filterEnv.sustain=v}));
+  const filterEnvGraph = makeEnvGraph(()=>state.filterEnv);
+  row3.appendChild(makeKnob({min:0,max:2,value:state.filterEnv.attack,step:0.01,label:'F-A',format:v=>v.toFixed(2)+'s',onChange:v=>{state.filterEnv.attack=v; filterEnvGraph.update();}}));
+  row3.appendChild(makeKnob({min:0.01,max:3,value:state.filterEnv.decay,step:0.01,label:'F-D',format:v=>v.toFixed(2)+'s',onChange:v=>{state.filterEnv.decay=v; filterEnvGraph.update();}}));
+  row3.appendChild(makeKnob({min:0,max:1,value:state.filterEnv.sustain,step:0.01,label:'F-S',onChange:v=>{state.filterEnv.sustain=v; filterEnvGraph.update();}}));
   row3.appendChild(makeSwitch('LFO → FILT', state.filter.lfoToFilter, v=>{state.filter.lfoToFilter=v; updateFilterLFO();}));
-  const filterEnvBox=boxed('Envelope (filter)', row3);
+  const filterEnvBox=boxed('Envelope (filter)', row3, filterEnvGraph.el);
 
   const envRow=el('div','row filter-env-row'); envRow.appendChild(ampEnvBox); envRow.appendChild(filterEnvBox);
   secFilter.appendChild(envRow);
@@ -2836,9 +2965,9 @@ const SEQ_DIVISIONS=[
   {value:'1/64', label:'1/64',  beats:0.0625},
 ];
 
-/* ======================= SEQUENCER (32 steps, sync PULSE-9) ======================= */
+/* ======================= SEQUENCER (16 steps, sync PULSE-9) ======================= */
 const secSeq=document.getElementById('sec-seq-a');
-function blankSeqPage(){ return new Array(32).fill(null).map(()=>({note:60,rest:true,accent:false,tie:false})); }
+function blankSeqPage(){ return new Array(16).fill(null).map(()=>({note:60,rest:true,accent:false,tie:false})); }
 const seqState={
   pagesData:[blankSeqPage()], // una entrada por página; PageManager las sincroniza
   steps:null, // referencia a pagesData[páginaActiva]
@@ -3006,10 +3135,10 @@ function buildSeqSection(){
   const body=el('div','seq-body');
   const gridWrap=el('div','seq-grid-wrap');
   const numbers=el('div','seq-numbers');
-  for(let i=1;i<=32;i++) numbers.appendChild(el('span','',String(i)));
+  for(let i=1;i<=16;i++) numbers.appendChild(el('span','',String(i)));
   gridWrap.appendChild(numbers);
   const stepsWrap=el('div','seq-steps'); stepEls=[];
-  for(let i=0;i<32;i++){
+  for(let i=0;i<16;i++){
     const d=el('div','seq-step');
     d.title='Click: activar / acentuar / apagar · Shift+click sobre un step activo: ligar (TIE) con la nota anterior, sin retriggear · rueda del mouse sobre el step: cambiar la nota (semitono) · con una tecla del teclado sostenida, click para asignar esa nota al step';
     d.addEventListener('click', (e)=>{
@@ -3040,7 +3169,7 @@ function buildSeqSection(){
   }
   gridWrap.appendChild(stepsWrap);
   const dotsWrap=el('div','seq-dots'); dotEls=[];
-  for(let i=0;i<32;i++){ const dot=el('span'); dotsWrap.appendChild(dot); dotEls.push(dot); }
+  for(let i=0;i<16;i++){ const dot=el('span'); dotsWrap.appendChild(dot); dotEls.push(dot); }
   gridWrap.appendChild(dotsWrap);
   const legend=el('div','seq-legend');
   legend.innerHTML='<span><span class="dot" style="background:var(--accent)"></span>ACTIVE</span><span><span class="dot" style="background:var(--blue)"></span>ACCENT</span><span><span class="dot" style="background:var(--yellow)"></span>TIE (shift+click)</span><span><span class="dot" style="background:var(--green)"></span>PLAYING</span>';
@@ -3058,16 +3187,17 @@ function renderStep(i){
   dot.classList.toggle('active', !s.rest && !s.accent && !s.tie);
   dot.classList.toggle('accent', !s.rest && s.accent && !s.tie);
   dot.classList.toggle('tie', !s.rest && !!s.tie);
+  if(window.PageManager) window.PageManager.refresh();
 }
-function renderAllSteps(){ for(let i=0;i<32;i++) renderStep(i); }
+function renderAllSteps(){ for(let i=0;i<16;i++) renderStep(i); }
 function noteName(midi){ const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']; return names[midi%12]+(Math.floor(midi/12)-1); }
 /* ======================= PRESETS DE PATRÓN (secuenciador) =======================
    Cada preset es un "motivo" de 8 pasos (offsets en semitonos desde una nota
-   base) que se repite 4 veces para completar los 32 pasos. null = silencio. */
+   base) que se repite 2 veces para completar los 16 pasos. null = silencio. */
 const SEQ_MOTIF_BASE = 60; // C4
 function buildSeqPatternFromMotif(motif){
   const steps=[];
-  for(let i=0;i<32;i++){
+  for(let i=0;i<16;i++){
     const m = motif[i%motif.length];
     if(!m) steps.push({note:SEQ_MOTIF_BASE, rest:true, accent:false});
     else steps.push({note:SEQ_MOTIF_BASE+m.off, rest:false, accent:!!m.accent});
@@ -3222,7 +3352,7 @@ function seqClockTick(now, aheadTime){
     const triggerAt = seqNextTime + swingOffset;
     const delay = Math.max(0, (triggerAt-now)*1000);
     setTimeout(()=>stepAction(idx, stepMs), delay);
-    seqState.current=(seqState.current+1)%32;
+    seqState.current=(seqState.current+1)%16;
     seqNextTime += stepSec;
   }
 }
@@ -3248,9 +3378,9 @@ function stopClock(){
 let recStepPtr=0;
 function seqCapture(midi){
   if(!seqState.recording) return;
-  const s=seqState.steps[recStepPtr%32];
+  const s=seqState.steps[recStepPtr%16];
   s.note=midi; s.rest=false;
-  renderStep(recStepPtr%32);
+  renderStep(recStepPtr%16);
   recStepPtr++;
 }
 buildSeqSection();
@@ -3267,13 +3397,14 @@ if(window.PageManager){
       seqState.steps = seqState.pagesData[idx] || (seqState.pagesData[idx]=blankSeqPage());
       if(stepEls.length) renderAllSteps();
     },
+    hasContent(idx){ const pg=seqState.pagesData[idx]; return !!pg && pg.some(s=>!s.rest); },
     count(){ return seqState.pagesData.length; },
     serialize(){ return seqState.pagesData; },
     restore(data){
       if(!Array.isArray(data)) return;
       seqState.pagesData = data.map(page=>{
         if(!Array.isArray(page)) return blankSeqPage();
-        return Array.from({length:32}, (_,i)=>{
+        return Array.from({length:16}, (_,i)=>{
           const s = page[i];
           return s ? {note:(+s.note||60), rest:!!s.rest, accent:!!s.accent, tie:!!s.tie} : {note:60, rest:true, accent:false, tie:false};
         });
@@ -29016,7 +29147,21 @@ function updateMixerEQ(){
 }
 window['tetra'+INSTANCE_ID] = {
   setChannelGain(v){ state.mixerGain=v; updateMixerEQ(); },
-  setEQ(band, v){ state.eq[band]=v; updateMixerEQ(); }
+  setEQ(band, v){ state.eq[band]=v; updateMixerEQ(); },
+  /* ---- transporte maestro: PULSE-9 usa esto para arrancar/parar este
+     secuenciador junto con el suyo, todos sobre el mismo SharedClock. ---- */
+  startSeq(resetPos){
+    // si ya estaba sonando por su cuenta, lo reinicia para que quede en
+    // fase con el arranque del maestro (PULSE-9) en vez de seguir suelto.
+    if(seqState.playing) stopClock();
+    seqState.userStopped=false; seqState.playing=true; startClock(!!resetPos);
+    if(typeof syncTransportBtn==='function') syncTransportBtn();
+  },
+  stopSeq(){
+    if(!seqState.playing) return;
+    seqState.playing=false; seqState.userStopped=true; stopClock();
+    if(typeof syncTransportBtn==='function') syncTransportBtn();
+  }
 };
 
 /* ---- Pulse Width Amt: PWM real via PeriodicWave, aplicado a osciladores
@@ -29796,6 +29941,59 @@ function boxed(title, ...children){
   children.forEach(c=>wrap.appendChild(c));
   return wrap;
 }
+
+/* ======================= GRÁFICO DE ENVOLVENTE (ADSR) =======================
+   Mini-visualización SVG que se dibuja al lado de las perillas A/D/S(/R) y se
+   redibuja en vivo con cada onChange. Los segmentos de tiempo (A/D/R) se
+   reparten con raíz cuadrada para que un cambio de tiempo se note incluso en
+   rangos chicos, y el "sustain" se dibuja como una meseta de ancho fijo ya
+   que su duración real la define el intérprete (mientras mantiene la nota),
+   no un parámetro de tiempo. */
+function envGraphPoints(env, w, h){
+  const pad=3;
+  const hasRelease = env.release!=null;
+  const plateauFrac = hasRelease ? 0.28 : 0.34;
+  const timeBudget=(w-pad*2)*(1-plateauFrac);
+  const plateauW=(w-pad*2)*plateauFrac;
+  const times = hasRelease ? [env.attack, env.decay, env.release] : [env.attack, env.decay];
+  const sq = times.map(t=>Math.sqrt(Math.max(0.001,t)));
+  const totalSq = sq.reduce((a,b)=>a+b,0) || 1;
+  const segW = sq.map(s=> timeBudget*(s/totalSq));
+  const x0=pad, y0=h-pad;
+  const x1=x0+segW[0], y1=pad;
+  const sustainLevel = Math.max(0, Math.min(1, env.sustain));
+  const x2=x1+segW[1], y2=pad+(1-sustainLevel)*(h-2*pad);
+  const x3=x2+plateauW, y3=y2;
+  const pts=[[x0,y0],[x1,y1],[x2,y2],[x3,y3]];
+  if(hasRelease) pts.push([x3+segW[2], y0]);
+  return pts;
+}
+function envGraphLineD(pts){ return pts.map((p,i)=>(i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)).join(' '); }
+function envGraphFillD(pts, h){
+  const pad=3;
+  return envGraphLineD(pts)+` L${pts[pts.length-1][0].toFixed(1)},${(h-pad).toFixed(1)} L${pad},${(h-pad).toFixed(1)} Z`;
+}
+function makeEnvGraph(getEnv){
+  const W=200, H=40;
+  const NS='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(NS,'svg');
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.setAttribute('class','env-graph');
+  svg.setAttribute('preserveAspectRatio','none');
+  const base=document.createElementNS(NS,'line');
+  base.setAttribute('x1',3); base.setAttribute('y1',H-3); base.setAttribute('x2',W-3); base.setAttribute('y2',H-3);
+  base.setAttribute('class','env-baseline');
+  const fill=document.createElementNS(NS,'path'); fill.setAttribute('class','env-fill');
+  const line=document.createElementNS(NS,'path'); line.setAttribute('class','env-line');
+  svg.appendChild(base); svg.appendChild(fill); svg.appendChild(line);
+  function update(){
+    const pts=envGraphPoints(getEnv(), W, H);
+    line.setAttribute('d', envGraphLineD(pts));
+    fill.setAttribute('d', envGraphFillD(pts, H));
+  }
+  update();
+  return {el:svg, update};
+}
 function boxedPwr(title, pwrOn, onPwr, ...children){
   const wrap=el('div','group-box');
   const head=el('div','group-box-head');
@@ -29900,18 +30098,20 @@ function buildFilterSection(){
   secFilter.appendChild(boxed(null, row1));
 
   const row4=el('div','row');
-  row4.appendChild(makeKnob({min:0,max:2,value:state.ampEnv.attack,step:0.01,label:'A',format:v=>v.toFixed(2)+'s',onChange:v=>state.ampEnv.attack=v}));
-  row4.appendChild(makeKnob({min:0.01,max:3,value:state.ampEnv.decay,step:0.01,label:'D',format:v=>v.toFixed(2)+'s',onChange:v=>state.ampEnv.decay=v}));
-  row4.appendChild(makeKnob({min:0,max:1,value:state.ampEnv.sustain,step:0.01,label:'S',onChange:v=>updateLiveAmpSustain(v)}));
-  row4.appendChild(makeKnob({min:0.02,max:3,value:state.ampEnv.release,step:0.01,label:'R',format:v=>v.toFixed(2)+'s',onChange:v=>state.ampEnv.release=v}));
-  const ampEnvBox=boxed('Envelope (amp)', row4);
+  const ampEnvGraph = makeEnvGraph(()=>state.ampEnv);
+  row4.appendChild(makeKnob({min:0,max:2,value:state.ampEnv.attack,step:0.01,label:'A',format:v=>v.toFixed(2)+'s',onChange:v=>{state.ampEnv.attack=v; ampEnvGraph.update();}}));
+  row4.appendChild(makeKnob({min:0.01,max:3,value:state.ampEnv.decay,step:0.01,label:'D',format:v=>v.toFixed(2)+'s',onChange:v=>{state.ampEnv.decay=v; ampEnvGraph.update();}}));
+  row4.appendChild(makeKnob({min:0,max:1,value:state.ampEnv.sustain,step:0.01,label:'S',onChange:v=>{updateLiveAmpSustain(v); ampEnvGraph.update();}}));
+  row4.appendChild(makeKnob({min:0.02,max:3,value:state.ampEnv.release,step:0.01,label:'R',format:v=>v.toFixed(2)+'s',onChange:v=>{state.ampEnv.release=v; ampEnvGraph.update();}}));
+  const ampEnvBox=boxed('Envelope (amp)', row4, ampEnvGraph.el);
 
   const row3=el('div','row');
-  row3.appendChild(makeKnob({min:0,max:2,value:state.filterEnv.attack,step:0.01,label:'F-A',format:v=>v.toFixed(2)+'s',onChange:v=>state.filterEnv.attack=v}));
-  row3.appendChild(makeKnob({min:0.01,max:3,value:state.filterEnv.decay,step:0.01,label:'F-D',format:v=>v.toFixed(2)+'s',onChange:v=>state.filterEnv.decay=v}));
-  row3.appendChild(makeKnob({min:0,max:1,value:state.filterEnv.sustain,step:0.01,label:'F-S',onChange:v=>state.filterEnv.sustain=v}));
+  const filterEnvGraph = makeEnvGraph(()=>state.filterEnv);
+  row3.appendChild(makeKnob({min:0,max:2,value:state.filterEnv.attack,step:0.01,label:'F-A',format:v=>v.toFixed(2)+'s',onChange:v=>{state.filterEnv.attack=v; filterEnvGraph.update();}}));
+  row3.appendChild(makeKnob({min:0.01,max:3,value:state.filterEnv.decay,step:0.01,label:'F-D',format:v=>v.toFixed(2)+'s',onChange:v=>{state.filterEnv.decay=v; filterEnvGraph.update();}}));
+  row3.appendChild(makeKnob({min:0,max:1,value:state.filterEnv.sustain,step:0.01,label:'F-S',onChange:v=>{state.filterEnv.sustain=v; filterEnvGraph.update();}}));
   row3.appendChild(makeSwitch('LFO → FILT', state.filter.lfoToFilter, v=>{state.filter.lfoToFilter=v; updateFilterLFO();}));
-  const filterEnvBox=boxed('Envelope (filter)', row3);
+  const filterEnvBox=boxed('Envelope (filter)', row3, filterEnvGraph.el);
 
   const envRow=el('div','row filter-env-row'); envRow.appendChild(ampEnvBox); envRow.appendChild(filterEnvBox);
   secFilter.appendChild(envRow);
@@ -30074,9 +30274,9 @@ const SEQ_DIVISIONS=[
   {value:'1/64', label:'1/64',  beats:0.0625},
 ];
 
-/* ======================= SEQUENCER (32 steps, sync PULSE-9) ======================= */
+/* ======================= SEQUENCER (16 steps, sync PULSE-9) ======================= */
 const secSeq=document.getElementById('sec-seq-b');
-function blankSeqPage(){ return new Array(32).fill(null).map(()=>({note:60,rest:true,accent:false,tie:false})); }
+function blankSeqPage(){ return new Array(16).fill(null).map(()=>({note:60,rest:true,accent:false,tie:false})); }
 const seqState={
   pagesData:[blankSeqPage()], // una entrada por página; PageManager las sincroniza
   steps:null, // referencia a pagesData[páginaActiva]
@@ -30244,10 +30444,10 @@ function buildSeqSection(){
   const body=el('div','seq-body');
   const gridWrap=el('div','seq-grid-wrap');
   const numbers=el('div','seq-numbers');
-  for(let i=1;i<=32;i++) numbers.appendChild(el('span','',String(i)));
+  for(let i=1;i<=16;i++) numbers.appendChild(el('span','',String(i)));
   gridWrap.appendChild(numbers);
   const stepsWrap=el('div','seq-steps'); stepEls=[];
-  for(let i=0;i<32;i++){
+  for(let i=0;i<16;i++){
     const d=el('div','seq-step');
     d.title='Click: activar / acentuar / apagar · Shift+click sobre un step activo: ligar (TIE) con la nota anterior, sin retriggear · rueda del mouse sobre el step: cambiar la nota (semitono) · con una tecla del teclado sostenida, click para asignar esa nota al step';
     d.addEventListener('click', (e)=>{
@@ -30278,7 +30478,7 @@ function buildSeqSection(){
   }
   gridWrap.appendChild(stepsWrap);
   const dotsWrap=el('div','seq-dots'); dotEls=[];
-  for(let i=0;i<32;i++){ const dot=el('span'); dotsWrap.appendChild(dot); dotEls.push(dot); }
+  for(let i=0;i<16;i++){ const dot=el('span'); dotsWrap.appendChild(dot); dotEls.push(dot); }
   gridWrap.appendChild(dotsWrap);
   const legend=el('div','seq-legend');
   legend.innerHTML='<span><span class="dot" style="background:var(--accent)"></span>ACTIVE</span><span><span class="dot" style="background:var(--blue)"></span>ACCENT</span><span><span class="dot" style="background:var(--yellow)"></span>TIE (shift+click)</span><span><span class="dot" style="background:var(--green)"></span>PLAYING</span>';
@@ -30296,16 +30496,17 @@ function renderStep(i){
   dot.classList.toggle('active', !s.rest && !s.accent && !s.tie);
   dot.classList.toggle('accent', !s.rest && s.accent && !s.tie);
   dot.classList.toggle('tie', !s.rest && !!s.tie);
+  if(window.PageManager) window.PageManager.refresh();
 }
-function renderAllSteps(){ for(let i=0;i<32;i++) renderStep(i); }
+function renderAllSteps(){ for(let i=0;i<16;i++) renderStep(i); }
 function noteName(midi){ const names=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B']; return names[midi%12]+(Math.floor(midi/12)-1); }
 /* ======================= PRESETS DE PATRÓN (secuenciador) =======================
    Cada preset es un "motivo" de 8 pasos (offsets en semitonos desde una nota
-   base) que se repite 4 veces para completar los 32 pasos. null = silencio. */
+   base) que se repite 2 veces para completar los 16 pasos. null = silencio. */
 const SEQ_MOTIF_BASE = 60; // C4
 function buildSeqPatternFromMotif(motif){
   const steps=[];
-  for(let i=0;i<32;i++){
+  for(let i=0;i<16;i++){
     const m = motif[i%motif.length];
     if(!m) steps.push({note:SEQ_MOTIF_BASE, rest:true, accent:false});
     else steps.push({note:SEQ_MOTIF_BASE+m.off, rest:false, accent:!!m.accent});
@@ -30460,7 +30661,7 @@ function seqClockTick(now, aheadTime){
     const triggerAt = seqNextTime + swingOffset;
     const delay = Math.max(0, (triggerAt-now)*1000);
     setTimeout(()=>stepAction(idx, stepMs), delay);
-    seqState.current=(seqState.current+1)%32;
+    seqState.current=(seqState.current+1)%16;
     seqNextTime += stepSec;
   }
 }
@@ -30486,9 +30687,9 @@ function stopClock(){
 let recStepPtr=0;
 function seqCapture(midi){
   if(!seqState.recording) return;
-  const s=seqState.steps[recStepPtr%32];
+  const s=seqState.steps[recStepPtr%16];
   s.note=midi; s.rest=false;
-  renderStep(recStepPtr%32);
+  renderStep(recStepPtr%16);
   recStepPtr++;
 }
 buildSeqSection();
@@ -30505,13 +30706,14 @@ if(window.PageManager){
       seqState.steps = seqState.pagesData[idx] || (seqState.pagesData[idx]=blankSeqPage());
       if(stepEls.length) renderAllSteps();
     },
+    hasContent(idx){ const pg=seqState.pagesData[idx]; return !!pg && pg.some(s=>!s.rest); },
     count(){ return seqState.pagesData.length; },
     serialize(){ return seqState.pagesData; },
     restore(data){
       if(!Array.isArray(data)) return;
       seqState.pagesData = data.map(page=>{
         if(!Array.isArray(page)) return blankSeqPage();
-        return Array.from({length:32}, (_,i)=>{
+        return Array.from({length:16}, (_,i)=>{
           const s = page[i];
           return s ? {note:(+s.note||60), rest:!!s.rest, accent:!!s.accent, tie:!!s.tie} : {note:60, rest:true, accent:false, tie:false};
         });
@@ -55942,7 +56144,7 @@ const PRESET_CATEGORIES=[
    PULSE-9 — motor de batería sintetizada (sin samples, 100% Web Audio)
    ====================================================================== */
 const $ = (id)=>document.getElementById(id);
-const STEPS = 32;
+const STEPS = 16;
 
 let ctx = null, drumBus = null, driveShaper = null, compressor = null, noiseBuffer = null;
 let drumMixerGain = null, drumEqLow = null, drumEqMid = null, drumEqHigh = null;
@@ -56211,21 +56413,21 @@ function triggerWoodClack(time, tone, level, bus, sustain){
 /* ---- definición de pistas ---- */
 const TRACKS = [
   {id:'kick',  name:'Kick',        color:'#ffb454', tone:0.4, level:1.0,  trigger:triggerKick,
-    pattern:[1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0]},
+    pattern:[1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]},
   {id:'snare', name:'Snare',       color:'#ffb454', tone:0.4, level:0.85, trigger:triggerSnare,
-    pattern:[0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0]},
+    pattern:[0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0]},
   {id:'clap',  name:'Clap',        color:'#ffb454', tone:0.4, level:0.8,  trigger:triggerClap,
-    pattern:[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]},
+    pattern:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
   {id:'chat',  name:'Closed Hat',  color:'#5eead4', tone:0.35,level:0.7,  trigger:triggerClosedHat,
-    pattern:[1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0]},
+    pattern:[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0]},
   {id:'ohat',  name:'Open Hat',    color:'#5eead4', tone:0.4, level:0.65, trigger:triggerOpenHat,
-    pattern:[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1]},
+    pattern:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]},
   {id:'ltom',  name:'Low Tom',     color:'#5eead4', tone:0.4, level:0.75, trigger:(t,tn,l,b,s)=>triggerTom('low',t,tn,l,b,s),
-    pattern:[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]},
+    pattern:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
   {id:'shaker', name:'Shaker',      color:'#5eead4', tone:0.4, level:0.65, trigger:triggerShaker,
-    pattern:[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]},
+    pattern:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
   {id:'wclack', name:'Wood Clack',  color:'#ff6b5c', tone:0.4, level:0.7,  trigger:triggerWoodClack,
-    pattern:[0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0]},
+    pattern:[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]},
 ];
 TRACKS.forEach(t=>{
   t.muted=false; t.solo=false;
@@ -56316,6 +56518,7 @@ function buildDrumUI(){
       b.addEventListener('click', ()=>{
         tr.pattern[i] = tr.pattern[i] ? 0 : 1;
         b.classList.toggle('on', !!tr.pattern[i]);
+        if(window.PageManager) window.PageManager.refresh();
       });
       stepsEl.appendChild(b);
       btns.push(b);
@@ -56334,284 +56537,284 @@ buildDrumUI();
    sobre la página actualmente visible (no pisan otras páginas guardadas). */
 const FACTORY_DRUM_PRESETS = {
   'Four on the Floor': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    ohat:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    ohat:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
   },
   'Rock Backbeat': {
-    kick:  [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
-    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    crash: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Trap Hats': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,1,0, 0,1,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,0,1, 1,1,1,1, 1,1,0,1, 1,1,1,1, 1,1,0,1, 1,1,1,1, 1,1,0,1],
-    ohat:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0, 1],
+    ohat:  [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0],
   },
   'Breakbeat': {
-    kick:  [1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
-    snare: [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    ohat:  [0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    ohat:  [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Half-Time': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-    snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    crash: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'House Groove': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
-    ohat:  [0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0, 0,1,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    ohat:  [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0],
   },
   'Techno Driving': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    rim:   [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,1,0],
-    ohat:  [0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    rim:   [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    ohat:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
   },
   'Reggaeton / Dembow': {
-    kick:  [1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    kick:  [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
   },
   'Boom Bap': {
-    kick:  [1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0],
-    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,0],
+    kick:  [1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0],
   },
   'Drum & Bass': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0],
-    snare: [0,0,0,0, 1,0,0,0, 0,1,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,0],
-    chat:  [1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1, 1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
   },
   'Dubstep Half-Time': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
-    snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
-    chat:  [1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,1, 1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,1],
-    crash: [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+    chat:  [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1],
+    crash: [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Afrobeat': {
-    kick:  [1,0,0,1, 0,0,1,0, 1,0,0,0, 0,1,0,0, 1,0,0,1, 0,0,1,0, 1,0,0,0, 0,1,0,0],
-    rim:   [0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,1],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
+    kick:  [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+    rim:   [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
   },
   'Funk Shuffle': {
-    kick:  [1,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,1,0, 1,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,1,0],
-    snare: [0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,1, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0, 1,0,1,1, 1,0,1,0],
+    kick:  [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0],
   },
   'Disco': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    chat:  [0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0, 0,0,1,0],
-    ohat:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    rim:   [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0],
+    ohat:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    rim:   [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
   },
   'Latin Percussion': {
-    kick:  [1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
-    rim:   [0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,0, 0,0,1,0, 1,0,0,1, 0,0,1,0, 1,0,0,0],
-    chat:  [1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1, 1,1,0,1],
+    kick:  [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+    rim:   [0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 0, 1],
   },
   'Jungle Break': {
-    kick:  [1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1, 1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,0,0],
-    snare: [0,0,0,1, 1,0,0,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 1,0,0,0, 0,1,0,1, 0,0,0,0],
-    chat:  [1,1,1,0, 1,1,0,1, 1,0,1,1, 1,1,0,1, 1,1,1,0, 1,1,0,1, 1,0,1,1, 1,1,0,1],
+    kick:  [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+    snare: [0, 0, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1],
   },
   'Minimal Techno': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    chat:  [0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,0,0,1],
-    rim:   [0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+    rim:   [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
   },
   'Lo-Fi Chill': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,1,0,0, 1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0],
-    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,0, 1,0,0,1, 0,1,0,0, 1,0,1,0, 0,1,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0],
   },
   'Drill': {
-    kick:  [1,0,0,0, 0,0,0,1, 0,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,1,0,0],
-    snare: [0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
-    chat:  [1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1, 1,1,0,1, 1,0,1,1, 0,1,1,0, 1,1,0,1],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0],
+    snare: [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+    chat:  [1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
   },
   'Motorik/Krautrock': {
-    kick:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    snare: [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+    kick:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    snare: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
   },
   'Deep House Groove': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    ohat:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    ohat:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Melodic House Beat': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    ohat:  [0,0,1,0, 1,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    ohat:  [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
   },
   'Progressive Pulse': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    ohat:  [0,0,0,1, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    ohat:  [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
   },
   'Detroit Techno': {
-    kick:  [1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    ohat:  [0,0,0,1, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0, 1,1,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    ohat:  [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
   },
   'Cloud Rap Beat': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [0,0,0,1, 0,1,0,1, 0,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 0,0,1,1, 0,1,1,1],
-    ohat:  [0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [0, 0, 0, 1, 0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1],
+    ohat:  [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Trap Soul': {
-    kick:  [1,0,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 1,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [0,0,1,0, 0,1,1,0, 0,1,1,0, 1,1,1,1, 1,0,0,1, 0,1,1,0, 0,0,1,1, 1,1,1,1],
+    kick:  [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1],
   },
   'UK Drill': {
-    kick:  [1,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0, 0,0,0,0, 0,1,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 0,1,1,0, 1,1,1,1, 1,1,1,0, 1,1,1,1, 0,1,1,0, 1,1,1,1, 1,1,1,1],
-    ohat:  [0,0,0,0, 1,0,0,0, 0,1,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0],
+    ohat:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0],
   },
   'West Coast G-Funk': {
-    kick:  [1,0,0,0, 0,0,1,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
-    clap:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [0,0,1,1, 1,1,0,1, 0,0,1,0, 1,1,1,1, 1,1,0,1, 1,0,1,0, 1,0,0,1, 1,1,1,1],
-    ohat:  [0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+    kick:  [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+    clap:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [0, 0, 1, 1, 1, 1, 0, 1, 0, 0, 1, 0, 1, 1, 1, 1],
+    ohat:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
   },
   'Intelligent DnB': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,1,1, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,1,1, 0,1,0,0],
-    snare:  [1,1,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-    chat:  [0,0,1,0, 1,0,0,1, 1,0,0,0, 0,1,1,1, 1,0,1,1, 1,1,1,1, 0,1,0,0, 0,0,1,1],
-    ohat:  [0,0,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0, 0,1,0,0, 0,1,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+    snare:  [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [0, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0, 1, 1, 1],
+    ohat:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
   },
   'Liquid DnB': {
-    kick:  [1,1,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,1,0,0, 0,0,0,0, 0,0,0,1, 0,1,0,0],
-    snare:  [0,0,1,0, 0,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,1,0,1, 0,0,0,0],
-    chat:  [1,1,0,0, 0,0,0,0, 0,0,0,0, 0,1,1,1, 1,1,1,1, 1,0,0,1, 0,0,1,1, 0,0,1,0],
-    ohat:  [0,0,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 1,0,1,0, 0,0,0,0, 1,0,0,0, 0,0,0,1],
+    kick:  [1, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1],
+    snare:  [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+    ohat:  [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
   },
   'Halftime Bass': {
-    kick:  [1,0,1,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,1,1,0, 0,0,1,0],
-    snare:  [0,0,0,0, 1,0,0,0, 0,1,0,1, 1,0,0,0, 0,0,0,0, 0,0,0,1, 0,1,0,1, 1,0,0,0],
-    chat:  [0,0,1,0, 1,0,0,0, 0,0,1,1, 0,0,0,0, 1,1,0,0, 0,0,1,0, 0,0,0,0, 1,1,0,1],
-    ohat:  [1,0,0,0, 1,0,0,0, 0,1,1,1, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,1,0],
+    kick:  [1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
+    chat:  [0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+    ohat:  [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
   },
   'Jump Up': {
-    kick:  [1,0,0,0, 0,0,0,1, 1,0,0,1, 1,1,0,0, 1,1,1,0, 0,0,0,1, 0,0,0,0, 0,1,0,0],
-    snare:  [1,0,0,1, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,1,0,0, 0,0,1,0],
-    chat:  [1,1,1,0, 0,0,1,1, 1,1,0,0, 1,1,0,0, 1,0,1,0, 0,1,0,0, 1,1,0,1, 1,0,1,1],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0, 0],
+    snare:  [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 0, 0],
   },
   'Amen Break Classic': {
-    kick:  [1,0,0,0, 0,0,0,1, 0,0,0,1, 0,0,0,1, 0,1,1,0, 0,0,1,0, 0,0,0,1, 0,0,1,0],
-    snare:  [1,0,0,0, 0,1,0,1, 0,0,1,0, 1,0,1,0, 0,0,0,0, 0,1,0,1, 0,0,0,0, 1,0,0,0],
-    chat:  [0,0,0,0, 0,1,1,0, 1,1,1,1, 1,1,0,0, 1,1,1,1, 0,0,0,0, 0,1,1,0, 1,1,1,1],
-    ohat:  [0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1],
+    snare:  [1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0],
+    chat:  [0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1, 1, 0, 0],
+    ohat:  [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
   },
   'Brostep Drop': {
-    kick:  [1,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
-    snare:  [0,0,0,0, 1,0,0,0, 0,0,1,0, 0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-    chat:  [0,1,1,0, 1,1,0,1, 0,0,0,0, 1,1,0,0, 1,1,1,0, 1,1,1,1, 1,0,0,0, 0,0,0,1],
+    kick:  [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    chat:  [0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0],
   },
   'UK Bass': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0],
-    snare:  [0,0,0,0, 0,0,0,0, 1,0,1,0, 0,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0, 0,0,1,0],
-    chat:  [0,1,0,0, 0,0,0,1, 1,0,1,0, 0,0,0,0, 0,0,1,1, 0,1,0,0, 1,1,0,0, 1,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    snare:  [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+    chat:  [0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 0],
   },
   'Future Bass Beat': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0],
-    snare:  [0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,1, 0,0,0,0, 1,0,0,1, 0,0,0,0],
-    chat:  [1,0,0,1, 0,0,0,1, 1,0,0,0, 1,0,1,1, 1,1,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,1],
-    crash:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    snare:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    chat:  [1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 1, 1],
+    crash:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Wobble Step': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-    snare:  [0,0,0,0, 0,0,0,0, 0,0,1,1, 0,0,0,0, 0,0,0,0, 0,1,1,0, 0,0,0,0, 0,0,0,0],
-    chat:  [0,0,0,1, 0,1,1,0, 1,1,0,1, 0,0,0,1, 1,1,0,0, 1,0,0,0, 0,0,1,1, 0,0,0,1],
-    crash:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+    snare:  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+    chat:  [0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1],
+    crash:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Riddim Groove': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-    snare:  [0,0,0,0, 1,0,0,0, 0,1,1,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-    chat:  [0,1,0,0, 0,1,1,1, 0,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,1, 0,1,1,0, 0,0,0,0],
-    crash:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
+    chat:  [0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0],
+    crash:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Deep Dubstep': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0, 1,0,0,0, 0,0,0,0],
-    snare:  [1,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
-    chat:  [0,1,1,0, 1,0,0,0, 1,0,1,0, 0,0,0,1, 0,0,0,1, 0,1,0,0, 0,0,0,0, 0,0,0,0],
-    crash:  [1,0,0,0, 1,1,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    snare:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+    chat:  [0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 1],
+    crash:  [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Cumbia Groove': {
-    kick:  [1,1,1,0, 1,1,1,0, 0,1,0,1, 1,0,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0],
-    rim:  [0,1,0,0, 0,0,0,0, 0,0,0,0, 1,0,0,1, 0,1,0,0, 0,0,1,0, 0,0,1,0, 0,0,0,0],
-    chat:  [0,0,0,0, 1,1,0,1, 1,1,0,0, 0,0,1,0, 1,1,0,0, 0,1,1,1, 0,0,1,0, 1,0,0,0],
-    clap:  [0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,1, 0,0,0,0, 0,0,0,1, 0,0,1,0],
+    kick:  [1, 1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0],
+    rim:  [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+    chat:  [0, 0, 0, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 1, 0],
+    clap:  [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Samba Roll': {
-    kick:  [1,0,0,0, 1,1,0,1, 0,0,0,0, 1,0,1,0, 0,0,1,1, 0,0,0,1, 1,0,0,0, 0,0,0,0],
-    rim:  [0,0,1,0, 0,0,0,1, 1,0,0,1, 0,0,0,0, 1,1,0,0, 1,0,1,0, 0,1,1,0, 0,0,0,0],
-    chat:  [0,0,1,0, 1,1,1,0, 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,1,0, 1,1,0,1, 0,1,1,1],
-    clap:  [1,0,0,0, 1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,1,0,1, 0,0,0,0, 0,1,0,0],
+    kick:  [1, 0, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 1, 0],
+    rim:  [0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0],
+    chat:  [0, 0, 1, 0, 1, 1, 1, 0, 1, 0, 0, 0, 0, 1, 0, 0],
+    clap:  [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Moombahton': {
-    kick:  [1,0,1,0, 0,0,0,0, 0,1,0,0, 0,0,1,1, 0,1,0,0, 1,0,0,0, 0,0,0,0, 1,0,1,0],
-    rim:  [0,0,0,0, 1,0,0,0, 1,0,0,0, 1,0,0,1, 1,0,0,0, 1,1,1,0, 1,1,0,1, 0,1,1,0],
-    chat:  [0,1,0,1, 1,0,0,1, 1,0,0,0, 1,1,0,0, 0,1,1,0, 0,0,0,1, 1,0,0,0, 0,1,1,0],
+    kick:  [1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1],
+    rim:  [0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1],
+    chat:  [0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0],
   },
   'Salsa Percussion': {
-    kick:  [1,0,1,0, 0,0,1,0, 1,0,1,0, 0,0,1,1, 1,0,0,0, 0,1,1,1, 0,0,0,0, 1,0,0,0],
-    rim:  [0,1,1,0, 1,0,0,0, 0,0,1,1, 0,1,1,0, 0,1,0,1, 0,0,1,1, 0,0,0,0, 0,0,0,0],
-    chat:  [1,0,0,0, 1,0,0,0, 0,0,1,0, 0,1,0,0, 0,0,1,0, 1,0,1,0, 1,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 1, 0, 0, 0, 1, 0, 1, 0, 1, 0, 0, 0, 1, 1],
+    rim:  [0, 1, 1, 0, 1, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0],
+    chat:  [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0],
   },
   'Bossa Nova Beat': {
-    kick:  [1,0,0,1, 0,1,1,0, 0,1,0,0, 1,0,1,0, 0,0,0,0, 1,0,1,0, 0,0,1,0, 0,0,0,0],
-    rim:  [0,0,1,0, 0,0,0,0, 0,1,0,0, 1,1,1,0, 1,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,0],
-    chat:  [0,0,0,0, 1,0,1,0, 0,1,0,1, 0,0,1,0, 0,0,0,1, 0,0,0,1, 0,0,1,1, 1,1,1,0],
+    kick:  [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0],
+    rim:  [0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0],
+    chat:  [0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0],
   },
   'Baile Funk': {
-    kick:  [1,0,1,0, 0,1,0,0, 0,1,0,1, 0,0,1,0, 0,0,0,0, 1,0,1,0, 0,0,1,0, 0,0,0,0],
-    rim:  [0,1,0,0, 1,1,1,0, 0,1,0,0, 0,1,0,0, 0,0,0,1, 0,0,1,0, 0,1,0,0, 0,0,0,1],
-    chat:  [1,0,0,1, 1,0,0,0, 0,0,1,0, 1,0,0,0, 0,1,1,0, 1,0,1,0, 1,0,0,0, 0,0,1,0],
+    kick:  [1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0],
+    rim:  [0, 1, 0, 0, 1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0],
+    chat:  [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0],
   },
   'Motown Groove': {
-    kick:  [1,0,1,0, 0,1,0,0, 0,0,1,0, 0,0,0,1, 0,0,1,0, 0,0,0,0, 0,1,0,0, 0,0,0,1],
-    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
-    crash:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0, 0,0,0,0],
+    kick:  [1, 0, 1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    crash:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Southern Rock Groove': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,1,0,0, 0,0,1,1, 0,0,0,0, 0,1,0,0, 0,1,0,0, 1,0,0,0],
-    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    crash:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    crash:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Disco Funk': {
-    kick:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,1,0, 0,1,0,0, 1,1,0,0, 0,0,0,0, 0,0,0,0],
-    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1, 1,1,1,1],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
   },
   'Garage Rock': {
-    kick:  [1,0,0,0, 1,1,0,0, 0,0,0,0, 0,1,0,1, 0,0,0,0, 0,1,0,0, 0,0,0,0, 0,0,0,0],
-    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    crash:  [1,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    crash:  [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
   'Indie Rock Drive': {
-    kick:  [1,0,0,0, 0,0,0,1, 1,0,0,1, 0,0,0,0, 0,1,0,0, 1,0,0,0, 0,0,0,0, 0,1,0,0],
-    snare:  [0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0, 0,0,0,0, 1,0,0,0],
-    chat:  [1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0, 1,0,1,0],
-    crash:  [1,0,1,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0],
+    kick:  [1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0],
+    snare:  [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    chat:  [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    crash:  [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
   },
 };
 function applyDrumPreset(name){
@@ -56622,6 +56825,7 @@ function applyDrumPreset(name){
     for(let i=0;i<STEPS;i++) tr.pattern[i] = arr[i] ? 1 : 0;
     stepButtonsByTrack[tr.id].forEach((b,i)=>b.classList.toggle('on', !!tr.pattern[i]));
   });
+  if(window.PageManager) window.PageManager.refresh();
 }
 const DRUM_PRESET_CATEGORIES=[
   {name:'House & Techno', items:['Four on the Floor','House Groove','Techno Driving','Minimal Techno','Disco','Deep House Groove','Melodic House Beat','Progressive Pulse','Detroit Techno']},
@@ -56718,6 +56922,7 @@ window.PageManager.register('pulse', {
   insertAt(idx){ TRACKS.forEach(tr=>tr.patterns.splice(idx, 0, new Array(STEPS).fill(0))); },
   removeAt(idx){ TRACKS.forEach(tr=>tr.patterns.splice(idx, 1)); },
   onPageChange(idx){ pulseApplyPage(idx); },
+  hasContent(idx){ return TRACKS.some(tr=>tr.patterns[idx] && tr.patterns[idx].some(v=>v)); },
   count(){ return TRACKS[0] ? TRACKS[0].patterns.length : 0; },
   serialize(){ return TRACKS.map(tr=>({id:tr.id, patterns:tr.patterns})); },
   restore(data){
@@ -56734,10 +56939,17 @@ window.PageManager.register('pulse', {
   }
 });
 
-/* ---- swing knob ---- */
+/* ---- swing / shuffle / micro-timing (humanización, para que el ritmo
+   no suene robótico ni plano) ---- */
 let swing = 0;
+let shuffle = 0;
+let microTiming = 0;
 createMiniKnob($('knob-swing'), {min:0, max:0.6, value:0,
   onChange:(v)=>{ swing=v; $('val-swing').textContent = 'Swing '+Math.round((v/0.6)*100)+'%'; } });
+createMiniKnob($('knob-shuffle'), {min:0, max:0.6, value:0,
+  onChange:(v)=>{ shuffle=v; $('val-shuffle').textContent = 'Shuffle '+Math.round((v/0.6)*100)+'%'; } });
+createMiniKnob($('knob-microtiming'), {min:0, max:1, value:0,
+  onChange:(v)=>{ microTiming=v; $('val-microtiming').textContent = 'Nudge '+Math.round(v*100)+'%'; } });
 
 /* ---- master / drive / decay ---- */
 createMiniKnob($('knob-drum-master'), {min:0, max:1.2, value:drumState.master,
@@ -56777,12 +56989,18 @@ function stepDur(){ return 60.0/bpm/4; }
    aunque setPage() también la refleja ahí en cada avance. */
 let playbackPage = 0;
 
+/* ---- BREAK: mientras se mantiene presionado, silencia bombo/caja/clap/tom
+   y deja sonando solo hats + percusión -- efecto clásico de "breakdown". ---- */
+let breakActive = false;
+const BREAK_MUTE_IDS = new Set(['kick','snare','clap','ltom']);
+function isBreakMuted(tr){ return breakActive && BREAK_MUTE_IDS.has(tr.id); }
+
 function scheduleStep(step, time, page){
   notesInQueue.push({step, time});
-  if(rolling || fillActive) return; // el audio real lo maneja el roll o el fill en curso
+  if(rolling || fillActive || retriggering) return; // el audio real lo maneja el roll, el fill o el retrigger en curso
   TRACKS.forEach(tr=>{
     const pat = tr.patterns[page];
-    const audible = pat[step] && !tr.muted && (!soloActive || tr.solo);
+    const audible = pat[step] && !tr.muted && !isBreakMuted(tr) && (!soloActive || tr.solo);
     if(audible) tr.trigger(time, tr.tone, tr.level, getTrackBus(tr), tr.sustain);
   });
 }
@@ -56795,8 +57013,11 @@ function scheduleStep(step, time, page){
 function scheduler(now, aheadTime){
   if(!isPlaying) return;
   while(nextNoteTime < now + aheadTime){
-    const swungTime = (currentStep % 2 === 1) ? nextNoteTime + stepDur()*swing*0.5 : nextNoteTime;
-    scheduleStep(currentStep, swungTime, playbackPage);
+    let t = nextNoteTime;
+    if(currentStep % 2 === 1) t += stepDur()*swing*0.5;              // swing: retrasa el "y" de cada negra
+    if(currentStep % 4 === 2) t += stepDur()*shuffle*0.33;           // shuffle: acento shuffled/triplet en la 3ra dieciseisava de cada negra
+    if(microTiming>0) t += (Math.random()*2-1)*stepDur()*0.12*microTiming; // micro-timing: humaniza con jitter aleatorio sutil
+    scheduleStep(currentStep, t, playbackPage);
     nextNoteTime += stepDur();
     currentStep = (currentStep+1) % STEPS;
     if(currentStep === 0){
@@ -56859,6 +57080,10 @@ function startPlayback(){
   setPage(playbackPage);
   nextNoteTime = ctx.currentTime + 0.06;
   $('drum-play').classList.add('playing');
+  /* PULSE-9 es el maestro del transporte: un solo Play arranca los tres
+     motores juntos, en fase, sobre el mismo SharedClock. */
+  if(window.tetraA && window.tetraA.startSeq) window.tetraA.startSeq(true);
+  if(window.tetraB && window.tetraB.startSeq) window.tetraB.startSeq(true);
 }
 function stopPlayback(){
   isPlaying = false;
@@ -56873,6 +57098,8 @@ function stopPlayback(){
   $('drum-play').classList.remove('playing');
   if(bpmLedOffTimer) clearTimeout(bpmLedOffTimer);
   bpmLedDots.forEach(el=>el.classList.remove('on'));
+  if(window.tetraA && window.tetraA.stopSeq) window.tetraA.stopSeq();
+  if(window.tetraB && window.tetraB.stopSeq) window.tetraB.stopSeq();
 }
 
 /* ================= ROLL: stutter de todo el patrón mientras se mantiene
@@ -56901,7 +57128,7 @@ function rollScheduler(){
   while(nextRollTime < ctx.currentTime + scheduleAheadTime){
     TRACKS.forEach(tr=>{
       const pat = tr.patterns[rollPage];
-      const audible = pat[rollStep] && !tr.muted && (!soloActive || tr.solo);
+      const audible = pat[rollStep] && !tr.muted && !isBreakMuted(tr) && (!soloActive || tr.solo);
       if(audible) tr.trigger(nextRollTime, tr.tone, tr.level, getTrackBus(tr), tr.sustain);
     });
     nextRollTime += rDur;
@@ -56915,31 +57142,82 @@ function stopRoll(){
   $('drum-roll').classList.remove('active');
 }
 
+/* ================= RETRIGGER: repite el paso actual mientras se mantiene
+   presionado, acelerando progresivamente (típico "build-up" antes de un
+   drop). Igual que ROLL, congela el paso/página de referencia y deja el
+   reloj principal corriendo por debajo sin sonar, para no perder el lugar. */
+let retriggering = false;
+let retrigTimerID = null;
+let nextRetrigTime = 0;
+let retrigStep = 0;
+let retrigPage = 0;
+let retrigInterval = 0;
+
+function startRetrigger(){
+  if(!isPlaying || retriggering) return;
+  retriggering = true;
+  retrigPage = playbackPage;
+  retrigStep = lastStepDisplayed >= 0 ? lastStepDisplayed : currentStep;
+  retrigInterval = stepDur(); // arranca al tempo normal del paso
+  nextRetrigTime = ctx.currentTime + 0.02;
+  $('drum-retrigger').classList.add('active');
+  retriggerScheduler();
+}
+function retriggerScheduler(){
+  if(!retriggering) return;
+  while(nextRetrigTime < ctx.currentTime + scheduleAheadTime){
+    TRACKS.forEach(tr=>{
+      const pat = tr.patterns[retrigPage];
+      const audible = pat[retrigStep] && !tr.muted && !isBreakMuted(tr) && (!soloActive || tr.solo);
+      if(audible) tr.trigger(nextRetrigTime, tr.tone, tr.level, getTrackBus(tr), tr.sustain);
+    });
+    nextRetrigTime += retrigInterval;
+    retrigInterval = Math.max(0.03, retrigInterval*0.88); // se va acelerando -> efecto de build-up
+  }
+  retrigTimerID = setTimeout(retriggerScheduler, lookaheadMs);
+}
+function stopRetrigger(){
+  if(!retriggering) return;
+  retriggering = false;
+  if(retrigTimerID) clearTimeout(retrigTimerID);
+  $('drum-retrigger').classList.remove('active');
+}
+
 /* ================= FILL IN: al SOLTAR el botón, inserta un fill generado
-   de 1 compás (16 dieciseisavos) y después vuelve sola al patrón normal.
-   Igual que el roll, el reloj principal sigue corriendo por debajo, así que
-   el fill no desincroniza la secuencia. */
+   de N compases (elegibles: 2/4/8, un compás = STEPS pasos ahora que la
+   página es de 16) y después vuelve sola al patrón normal. Igual que el
+   roll, el reloj principal sigue corriendo por debajo, así que el fill no
+   desincroniza la secuencia. */
 let fillArmed = false;
 let fillActive = false;
 let fillTimerID = null;
 let nextFillTime = 0;
 let fillStepIndex = 0;
 let fillHits = null;
-const FILL_STEPS = 16;
+let fillSteps = 0;
+let fillBars = 2; // 2 / 4 / 8 compases, elegible desde la UI
 
-function buildFillHits(){
-  const hits = Array.from({length:FILL_STEPS}, ()=>[]);
-  // pulso de bombo cada negra, como referencia rítmica
-  [0,4,8].forEach(s=>hits[s].push({id:'kick', vel:1.0}));
-  // redoble de caja: arranca disperso y se va cerrando
-  [0,4,8,10,12,13,14,15].forEach((s,idx,arr)=>hits[s].push({id:'snare', vel:0.65+(idx/(arr.length-1))*0.35}));
-  // toms cayendo en el último medio compás (ya no hay Mid Tom: se usa Low Tom para las 4 caídas)
-  hits[12].push({id:'ltom', vel:0.8});
-  hits[13].push({id:'ltom', vel:0.85});
-  hits[14].push({id:'ltom', vel:0.9});
-  hits[15].push({id:'ltom', vel:1.0});
+function buildFillHits(bars){
+  const spb = STEPS; // pasos por compás (1 página = 1 compás = 16 pasos)
+  const total = bars*spb;
+  const hits = Array.from({length:total}, ()=>[]);
+  // pulso de bombo cada negra, de referencia rítmica en todo el fill
+  for(let s=0; s<total; s+=4) hits[s].push({id:'kick', vel:1.0});
+  // compases previos al último: backbeat simple en 2 y 4, como "vamp"
+  const lastBarStart = total - spb;
+  for(let bar=0; bar*spb < lastBarStart; bar++){
+    const b = bar*spb;
+    hits[b+4].push({id:'snare', vel:0.72});
+    hits[b+12].push({id:'snare', vel:0.78});
+  }
+  // último compás: redoble que arranca disperso y se va cerrando
+  const rollIdx = [0,2,4,6,8,9,10,11,12,13,14,15].map(o=>lastBarStart+o);
+  rollIdx.forEach((s,idx,arr)=>hits[s].push({id:'snare', vel:0.55+(idx/(arr.length-1))*0.45}));
+  // toms cayendo en los últimos 4 pasos (ya no hay Mid Tom: se usa Low Tom)
+  const tailStart = total-4;
+  [0.8,0.85,0.9,1.0].forEach((vel,o)=>hits[tailStart+o].push({id:'ltom', vel}));
   // acento en el regreso al patrón normal (ya no hay Crash: se usa el Open Hat como acento)
-  hits[15].push({id:'ohat', vel:0.9});
+  hits[total-1].push({id:'ohat', vel:0.9});
   return hits;
 }
 
@@ -56947,23 +57225,24 @@ function triggerFillIn(){
   if(!isPlaying || fillActive) return;
   fillActive = true;
   $('drum-fill').classList.add('active');
-  fillHits = buildFillHits();
+  fillSteps = fillBars*STEPS;
+  fillHits = buildFillHits(fillBars);
   fillStepIndex = 0;
   nextFillTime = nextNoteTime; // se alinea con el próximo paso ya calculado
   fillScheduler();
 }
 function fillScheduler(){
   if(!fillActive) return;
-  while(nextFillTime < ctx.currentTime + scheduleAheadTime && fillStepIndex < FILL_STEPS){
+  while(nextFillTime < ctx.currentTime + scheduleAheadTime && fillStepIndex < fillSteps){
     const hits = fillHits[fillStepIndex];
     hits.forEach(h=>{
       const tr = TRACKS.find(t=>t.id===h.id);
-      if(tr && !tr.muted && (!soloActive || tr.solo)) tr.trigger(nextFillTime, tr.tone, tr.level*h.vel, getTrackBus(tr), tr.sustain);
+      if(tr && !tr.muted && !isBreakMuted(tr) && (!soloActive || tr.solo)) tr.trigger(nextFillTime, tr.tone, tr.level*h.vel, getTrackBus(tr), tr.sustain);
     });
     nextFillTime += stepDur();
     fillStepIndex++;
   }
-  if(fillStepIndex >= FILL_STEPS){
+  if(fillStepIndex >= fillSteps){
     fillActive = false;
     $('drum-fill').classList.remove('active');
     return;
@@ -56997,6 +57276,32 @@ rollBtn.addEventListener('pointerup', stopRoll);
 rollBtn.addEventListener('pointercancel', stopRoll);
 rollBtn.addEventListener('lostpointercapture', stopRoll);
 
+/* BREAK: se dispara mientras el botón está presionado -- silencia bombo/
+   caja/clap/tom y deja sonando solo hats y percusión. */
+const breakBtn = $('drum-break');
+breakBtn.addEventListener('pointerdown', (e)=>{
+  e.preventDefault();
+  breakBtn.setPointerCapture(e.pointerId);
+  breakActive = true;
+  breakBtn.classList.add('active');
+});
+function stopBreak(){ breakActive = false; breakBtn.classList.remove('active'); }
+breakBtn.addEventListener('pointerup', stopBreak);
+breakBtn.addEventListener('pointercancel', stopBreak);
+breakBtn.addEventListener('lostpointercapture', stopBreak);
+
+/* RETRIGGER: igual mecánica de "mantener presionado" que ROLL, pero
+   repite el paso actual acelerando progresivamente (build-up). */
+const retriggerBtn = $('drum-retrigger');
+retriggerBtn.addEventListener('pointerdown', (e)=>{
+  e.preventDefault();
+  retriggerBtn.setPointerCapture(e.pointerId);
+  startRetrigger();
+});
+retriggerBtn.addEventListener('pointerup', stopRetrigger);
+retriggerBtn.addEventListener('pointercancel', stopRetrigger);
+retriggerBtn.addEventListener('lostpointercapture', stopRetrigger);
+
 /* FILL IN: presionar solo "arma" el botón (feedback visual); el fill de
    1 compás se dispara recién al soltar. */
 const fillBtn = $('drum-fill');
@@ -57017,6 +57322,14 @@ fillBtn.addEventListener('pointercancel', ()=>{
   fillArmed = false;
   fillBtn.classList.remove('armed');
 });
+
+/* selector de compases del FILL IN (2/4/8) */
+const fillBarBtns = Array.from(document.querySelectorAll('#fill-bars-group .fill-bar-btn'));
+function refreshFillBarBtns(){ fillBarBtns.forEach(b=>b.classList.toggle('active', +b.dataset.bars===fillBars)); }
+fillBarBtns.forEach(b=>{
+  b.addEventListener('click', ()=>{ fillBars = +b.dataset.bars; refreshFillBarBtns(); });
+});
+refreshFillBarBtns();
 
 $('drum-clear').addEventListener('click', ()=>{
   TRACKS.forEach(tr=>{
@@ -57145,6 +57458,34 @@ document.querySelectorAll('.module-collapse-btn').forEach(btn=>{
     if(mod) mod.classList.toggle('collapsed');
   });
 });
+})();
+</script>
+
+<script>
+(function(){
+"use strict";
+/* ---------------- Pantalla de inicio / disclaimer (cortina) ----------------
+   Esta capa vive completamente aislada del synth: es solo un overlay a
+   pantalla completa que se dibuja encima y se elimina del DOM al aceptar.
+   No envuelve ni oculta ningún nodo del synth, así que no puede afectar su
+   layout, sus container queries ni sus anchos. */
+var SPLASH_KEY = 'tw_skip_intro';
+function revealApp(){
+  var overlay = document.getElementById('splash-overlay');
+  if(overlay) overlay.remove();
+}
+if(localStorage.getItem(SPLASH_KEY) === '1'){
+  revealApp();
+} else {
+  var acceptBtn = document.getElementById('btn-splash-accept');
+  if(acceptBtn){
+    acceptBtn.addEventListener('click', function(){
+      var remember = document.getElementById('splash-remember-check');
+      if(remember && remember.checked) localStorage.setItem(SPLASH_KEY, '1');
+      revealApp();
+    });
+  }
+}
 })();
 </script>
 
